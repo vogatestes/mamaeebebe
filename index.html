@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tudo sobre Mamãe & Bebê</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EEF1E4; --paper-deep: #E2E6D2; --card: #F8F9F1;
+    --ink: #1F2E3D; --ink-soft: #5B6B78; --line: rgba(31,46,61,0.16);
+    --stamp: #B23A2E; --stamp-soft: rgba(178,58,46,0.12);
+    --gold: #B98A2E; --green: #3E6B4F;
+    --radius: 14px; --shadow: 0 1px 2px rgba(31,46,61,0.06), 0 8px 24px rgba(31,46,61,0.08);
+    --nav-h: 68px;
+  }
+  body[data-theme="blue"]{ --paper:#E9F1F6; --paper-deep:#D9E8F0; --card:#F5FAFC; --stamp:#2E6E9E; --stamp-soft:rgba(46,110,158,0.12); --line:rgba(27,58,77,0.15); }
+  body[data-theme="pink"]{ --paper:#FBEEF1; --paper-deep:#F3DCE2; --card:#FDF6F7; --stamp:#C25B78; --stamp-soft:rgba(194,91,120,0.12); --line:rgba(58,34,51,0.13); }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:radial-gradient(1200px 800px at 10% -10%, rgba(255,255,255,0.5), transparent 60%), var(--paper);
+    color:var(--ink); font-family:'IBM Plex Sans', sans-serif; -webkit-font-smoothing:antialiased;
+    padding:24px 14px calc(var(--nav-h) + 30px);
+  }
+  .shell{max-width:720px;margin:0 auto;}
+
+  .cover{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:26px 24px 20px; position:relative; overflow:hidden; }
+  .cover::before{ content:""; position:absolute; inset:0; background-image: repeating-linear-gradient(0deg, transparent, transparent 27px, var(--line) 28px); opacity:0.35; pointer-events:none; mask-image:linear-gradient(to bottom, transparent, black 40%, black 90%, transparent); }
+  h1{ font-family:'Fraunces', serif; font-weight:600; font-size:clamp(24px, 6vw, 32px); line-height:1.1; margin:0 0 6px; letter-spacing:-0.01em; }
+  .sub{color:var(--ink-soft); font-size:13.5px; max-width:50ch; margin:0; line-height:1.5; position:relative; z-index:1;}
+  .pdf-btn{ margin-top:16px; display:inline-flex; align-items:center; gap:7px; font-family:'IBM Plex Sans', sans-serif; font-size:12.5px; font-weight:500; background:var(--ink); color:var(--card); border:none; border-radius:999px; padding:8px 15px; cursor:pointer; position:relative; z-index:1; }
+  .pdf-btn:hover{background:#0f1a26;}
+  .pdf-btn svg{width:14px; height:14px;}
+
+  .app-section{margin-top:22px;}
+  .section-title{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:0 0 4px;}
+  .section-title h2{font-family:'Fraunces', serif; font-weight:600; font-size:22px; margin:0;}
+  .section-lead{color:var(--ink-soft); font-size:12.5px; margin:0 0 16px;}
+
+  .profile-toggle{display:inline-flex; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:3px; margin-bottom:16px;}
+  .ptab{ appearance:none; border:none; background:transparent; cursor:pointer; font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:500; color:var(--ink-soft); padding:7px 16px; border-radius:999px; }
+  .ptab[aria-pressed="true"]{background:var(--card); color:var(--ink); box-shadow:0 1px 2px rgba(31,46,61,0.1);}
+  .ptab:focus-visible{outline:2px solid var(--gold); outline-offset:1px;}
+
+  .devtop{display:flex; flex-wrap:wrap; gap:14px 22px; align-items:center; margin-bottom:18px;}
+  .devtop .field-inline{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--ink-soft);}
+  .devtop input[type=text]{ font-family:'IBM Plex Sans', sans-serif; font-size:13px; color:var(--ink); border:none; border-bottom:1px dashed var(--line); background:transparent; padding:2px 2px; width:140px; }
+  .devtop input:focus{outline:none; border-bottom-color:var(--gold);}
+  .theme-opts{display:flex; gap:6px;}
+  .theme-opt{ display:flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--card); border-radius:999px; padding:5px 11px 5px 6px; cursor:pointer; font-family:'IBM Plex Sans', sans-serif; font-size:12px; color:var(--ink-soft); }
+  .theme-opt .swatch{width:14px; height:14px; border-radius:50%; flex:none; border:1px solid rgba(0,0,0,0.08);}
+  .theme-opt[aria-pressed="true"]{border-color:var(--ink); color:var(--ink); font-weight:500;}
+  .theme-opt:focus-visible{outline:2px solid var(--gold); outline-offset:2px;}
+
+  .counters{display:flex; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .counter{display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px 6px 6px;}
+  .counter .ring{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace; font-size:10.5px; font-weight:500; background:conic-gradient(var(--stamp) calc(var(--pct,0)*1%), var(--line) 0); }
+  .counter .ring::after{ content:attr(data-label); width:24px; height:24px; border-radius:50%; background:var(--paper); display:flex; align-items:center; justify-content:center; font-size:9.5px; color:var(--ink); }
+  .counter .txt{font-size:12px; color:var(--ink-soft);}
+  .counter .txt b{color:var(--ink); font-weight:600; display:block; font-size:13px;}
+
+  .banner{ display:flex; align-items:flex-start; gap:10px; background:var(--card); border:1px solid var(--line); border-left:3px solid var(--stamp); border-radius:10px; padding:12px 14px; margin-bottom:18px; font-size:13.5px; line-height:1.4; }
+  .banner.ok{border-left-color:var(--green);}
+  .banner svg{width:17px; height:17px; flex:none; margin-top:1px; color:var(--stamp);}
+  .banner.ok svg{color:var(--green);}
+  .banner b{display:block; margin-bottom:1px;}
+
+  .birth-card{ background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 16px 14px; margin-bottom:18px; }
+  .birth-card h3{font-family:'Fraunces', serif; font-weight:600; font-size:16px; margin:0 0 2px;}
+  .birth-card .section-lead{margin:0 0 12px;}
+  .birth-summary{ display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:12px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); }
+  .birth-summary b{color:var(--ink); font-weight:500;}
+
+  .period{margin:20px 0 8px;}
+  .period-head{ display:flex; align-items:baseline; gap:10px; margin:0 0 10px; }
+  .period-head .age{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--stamp); background:var(--stamp-soft); padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .period-head .leader{flex:1; height:1px; background:var(--line);}
+
+  .row{ background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; overflow:hidden; }
+  .row.overdue{border-color:var(--stamp);}
+  .row-head{ display:flex; align-items:center; gap:12px; padding:12px 14px; cursor:pointer; user-select:none; }
+  .row-head:focus-visible{outline:2px solid var(--gold); outline-offset:-2px;}
+  .stamp-mark{ width:38px; height:38px; flex:none; position:relative; }
+  .stamp-mark svg{width:100%; height:100%; display:block;}
+  .stamp-mark .ring-empty{fill:none; stroke:var(--line); stroke-width:2;}
+  .stamp-mark .ring-overdue{fill:none; stroke:var(--stamp); stroke-width:2; stroke-dasharray:3 3;}
+  .stamp-mark .ring-done{fill:none; stroke:var(--stamp); stroke-width:2.4;}
+  .stamp-mark .check{stroke:var(--stamp); stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round;}
+  .row.done .stamp-mark{animation:stampit .28s ease-out;}
+  @media (prefers-reduced-motion: reduce){ .row.done .stamp-mark{animation:none;} }
+  @keyframes stampit{ 0%{transform:scale(1.5) rotate(-8deg); opacity:0;} 60%{transform:scale(0.94) rotate(2deg); opacity:1;} 100%{transform:scale(1) rotate(0deg);} }
+  .row-info{flex:1; min-width:0;}
+  .row-info .name{font-size:14.5px; font-weight:500; color:var(--ink); line-height:1.3;}
+  .row-info .disease{font-size:12px; color:var(--ink-soft); margin-top:1px;}
+  .row-status{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); text-align:right; white-space:nowrap; padding-left:6px; }
+  .row.done .row-status{color:var(--stamp);}
+  .row.overdue .row-status{color:var(--stamp); font-weight:500;}
+  .chev{width:16px; height:16px; flex:none; color:var(--ink-soft); transition:transform .15s ease;}
+  .row.open .chev{transform:rotate(180deg);}
+  .row-body{ display:none; padding:4px 14px 16px; border-top:1px dashed var(--line); }
+  .row.open .row-body{display:block;}
+
+  .field{margin-top:12px;}
+  .field label{ display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:5px; font-family:'IBM Plex Mono', monospace; }
+  .field input[type="text"], .field input[type="date"], .field input[type="time"], .field input[type="number"], .field textarea, .field select{
+    width:100%; font-family:'IBM Plex Sans', sans-serif; font-size:14px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:9px 10px;
+  }
+  .field textarea{resize:vertical; min-height:56px;}
+  .field input:focus, .field textarea:focus, .field select:focus{outline:2px solid var(--gold); outline-offset:1px;}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .grid3{display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;}
+  .grid4{display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px;}
+  @media (max-width:480px){.grid2, .grid3, .grid4{grid-template-columns:1fr 1fr;}}
+
+  .proof{ margin-top:12px; border:1px dashed var(--line); border-radius:10px; padding:10px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .proof .thumb{ width:56px; height:56px; border-radius:8px; object-fit:cover; border:1px solid var(--line); background:var(--paper); }
+  .proof .thumb.placeholder{display:flex; align-items:center; justify-content:center; color:var(--ink-soft);}
+  .proof .meta{flex:1; min-width:120px; font-size:12.5px; color:var(--ink-soft);}
+  .proof .meta b{color:var(--ink); display:block; font-size:13px; font-weight:500;}
+  .filebtn{ font-family:'IBM Plex Sans', sans-serif; font-size:12.5px; font-weight:500; background:var(--paper); border:1px solid var(--line); color:var(--ink); padding:7px 12px; border-radius:8px; cursor:pointer; }
+  .filebtn:hover{border-color:var(--ink-soft);}
+  .removebtn{ font-family:'IBM Plex Sans', sans-serif; font-size:12px; background:none; border:none; color:var(--stamp); cursor:pointer; padding:4px 2px; }
+  input[type="file"]{display:none;}
+
+  .row-actions{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .save-btn{ font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:13.5px; background:var(--ink); color:var(--card); border:none; border-radius:8px; padding:9px 16px; cursor:pointer; }
+  .save-btn:hover{background:#0f1a26;}
+  .clear-btn{ font-family:'IBM Plex Sans', sans-serif; font-size:13px; color:var(--ink-soft); background:none; border:none; cursor:pointer; text-decoration:underline; text-underline-offset:2px; }
+  .saved-flag{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--green); opacity:0; transition:opacity .2s ease; }
+  .saved-flag.show{opacity:1;}
+
+  .add-custom{ display:flex; align-items:center; gap:8px; margin:18px 0 6px; font-size:13.5px; color:var(--ink-soft); background:none; border:1px dashed var(--line); border-radius:10px; padding:10px 14px; width:100%; cursor:pointer; justify-content:center; font-family:'IBM Plex Sans', sans-serif; }
+  .add-custom:hover{border-color:var(--gold); color:var(--ink);}
+
+  .subsection{margin-top:30px;}
+  .subsection-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin-bottom:4px;}
+  .subsection-head h3{font-family:'Fraunces', serif; font-weight:600; font-size:17px; margin:0;}
+
+  .chart-wrap{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin-bottom:12px;}
+  .chart-wrap svg{width:100%; height:90px; display:block;}
+  .chart-empty{font-size:12.5px; color:var(--ink-soft); text-align:center; padding:14px 0;}
+  .chart-label{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin:0 0 6px;}
+
+  .entry-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:8px;}
+  .entry-top{display:flex; justify-content:space-between; align-items:baseline; gap:10px;}
+  .entry-date{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--stamp);}
+  .entry-title{font-size:14px; font-weight:500; color:var(--ink);}
+  .entry-detail{font-size:12.5px; color:var(--ink-soft); margin-top:3px; line-height:1.5;}
+  .entry-actions{display:flex; gap:12px; margin-top:8px;}
+  .entry-actions button{ font-family:'IBM Plex Sans', sans-serif; font-size:12px; background:none; border:none; cursor:pointer; color:var(--ink-soft); text-decoration:underline; text-underline-offset:2px; }
+  .entry-actions button:hover{color:var(--ink);}
+
+  .add-entry-form{background:var(--card); border:1px dashed var(--line); border-radius:12px; padding:14px; margin-top:10px;}
+  .add-entry-btn{ display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13.5px; color:var(--ink-soft); background:none; border:1px dashed var(--line); border-radius:10px; padding:10px 14px; width:100%; cursor:pointer; justify-content:center; font-family:'IBM Plex Sans', sans-serif; }
+  .add-entry-btn:hover{border-color:var(--gold); color:var(--ink);}
+
+  .vit-group{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:8px;}
+  .vit-group-head{display:flex; justify-content:space-between; align-items:baseline;}
+  .vit-group-head b{font-size:14px; color:var(--ink);}
+  .vit-group-head span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
+  .vit-entry{display:flex; justify-content:space-between; gap:10px; padding:6px 0; border-top:1px dotted var(--line); font-size:12.5px; color:var(--ink-soft);}
+  .vit-entry:first-of-type{border-top:none; margin-top:6px;}
+  .vit-entry .vit-del{background:none; border:none; color:var(--stamp); cursor:pointer; font-size:12px;}
+  .presets{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:12px;}
+  .preset-chip{ font-family:'IBM Plex Sans', sans-serif; font-size:12px; color:var(--ink-soft); background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:6px 12px; cursor:pointer; }
+  .preset-chip:hover{border-color:var(--gold); color:var(--ink);}
+
+  .chip-list{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+  .chip{ display:flex; align-items:center; gap:7px; background:var(--card); border:1px solid var(--stamp); color:var(--ink); border-radius:999px; padding:6px 8px 6px 13px; font-size:13px; }
+  .chip .chip-note{color:var(--ink-soft); font-size:11.5px;}
+  .chip button{ background:none; border:none; color:var(--stamp); cursor:pointer; font-size:14px; line-height:1; padding:2px 4px; }
+  .chip-empty{font-size:12.5px; color:var(--ink-soft); margin-bottom:10px;}
+
+  .bag-cat{margin-top:16px;}
+  .bag-cat-title{ font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:8px; }
+  .bag-item{ display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:9px 12px; margin-bottom:6px; }
+  .bag-item input[type="checkbox"]{width:17px; height:17px; accent-color:var(--stamp); flex:none;}
+  .bag-item span{flex:1; font-size:13.5px;}
+  .bag-item.checked span{color:var(--ink-soft); text-decoration:line-through;}
+  .bag-item button{ background:none; border:none; color:var(--stamp); cursor:pointer; font-size:13px; opacity:0.7; }
+  .bag-item button:hover{opacity:1;}
+  .bag-add-row{display:flex; gap:8px; margin-top:8px;}
+  .bag-add-row input{ flex:1; font-family:'IBM Plex Sans', sans-serif; font-size:13.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:8px 10px; }
+  .bag-add-row button{ font-family:'IBM Plex Sans', sans-serif; font-size:13px; font-weight:500; background:var(--ink); color:var(--card); border:none; border-radius:8px; padding:8px 14px; cursor:pointer; }
+
+  .teeth-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:10px;}
+  .tooth{cursor:pointer;}
+  .tooth rect{transition:fill .15s ease;}
+  .tooth:hover rect{stroke:var(--gold);}
+  .tooth-panel{background:var(--paper); border:1px solid var(--line); border-radius:10px; padding:12px; margin-top:10px;}
+  .tooth-panel .age-pill{ display:inline-block; margin-top:6px; font-family:'IBM Plex Mono', monospace; font-size:11.5px; background:var(--stamp-soft); color:var(--stamp); padding:3px 9px; border-radius:999px; }
+  .teeth-legend{display:flex; gap:16px; margin-top:12px; font-size:11.5px; color:var(--ink-soft); flex-wrap:wrap;}
+  .teeth-legend span{display:inline-flex; align-items:center; gap:5px;}
+  .teeth-legend i{width:10px; height:10px; border-radius:3px; display:inline-block; border:1px solid var(--line);}
+
+  .milestone-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:8px; display:flex; gap:12px; align-items:flex-start;}
+  .milestone-dot{width:10px; height:10px; border-radius:50%; background:var(--stamp); margin-top:6px; flex:none;}
+
+  /* marcos de desenvolvimento (checklist estruturado) */
+  .ms-progress{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); white-space:nowrap;}
+  .ms-period{margin:20px 0 8px;}
+  .ms-period-head{display:flex; align-items:baseline; gap:10px; margin:0 0 10px;}
+  .ms-period-head .age{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--stamp); background:var(--stamp-soft); padding:3px 9px; border-radius:999px; white-space:nowrap; }
+  .ms-period-head .leader{flex:1; height:1px; background:var(--line);}
+  .ms-period-head .mini{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft);}
+  .ms-row{background:var(--card); border:1px solid var(--line); border-radius:12px; margin-bottom:8px; overflow:hidden;}
+  .ms-row-head{display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; user-select:none;}
+  .ms-status{display:flex; gap:3px; flex:none;}
+  .mstat{ width:26px; height:26px; border-radius:50%; border:1px solid var(--line); background:var(--paper); color:var(--ink-soft); font-size:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0; }
+  .mstat:hover{border-color:var(--gold);}
+  .mstat.active{background:var(--stamp); border-color:var(--stamp); color:#fff;}
+  .ms-row-info{flex:1; min-width:0;}
+  .ms-row-info .txt{font-size:13.5px; color:var(--ink); line-height:1.3;}
+  .ms-row-info .cat{font-size:11px; color:var(--ink-soft); margin-top:1px;}
+  .ms-row-body{display:none; padding:2px 14px 14px; border-top:1px dashed var(--line);}
+  .ms-row.open .ms-row-body{display:block;}
+  .ms-row.open .chev{transform:rotate(180deg);}
+
+  .rotina-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:480px){.rotina-grid{grid-template-columns:1fr;}}
+  .rotina-card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:13px 14px;}
+  .rotina-head{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  .rotina-head .label{font-size:13.5px; font-weight:500; display:flex; align-items:center; gap:7px;}
+  .rotina-head .emoji{font-size:16px;}
+  .rotina-card-actions{display:flex; gap:6px; flex:none;}
+  .rotina-card-actions button{ background:none; border:none; color:var(--ink-soft); cursor:pointer; font-size:13px; padding:2px 4px; }
+  .rotina-card-actions button:hover{color:var(--stamp);}
+  .emoji-presets{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .emoji-preset{ font-size:16px; background:var(--paper); border:1px solid var(--line); border-radius:8px; width:32px; height:32px; cursor:pointer; }
+  .emoji-preset:hover{border-color:var(--gold);}
+  .stepper{display:flex; align-items:center; gap:10px; margin-top:8px;}
+  .stepper button{ width:30px; height:30px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink); font-size:16px; cursor:pointer; }
+  .stepper button:hover{border-color:var(--gold);}
+  .stepper .count{font-family:'IBM Plex Mono', monospace; font-size:17px; font-weight:500; min-width:24px; text-align:center;}
+  .rotina-note{ width:100%; margin-top:9px; font-family:'IBM Plex Sans', sans-serif; font-size:12.5px; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; resize:vertical; min-height:38px; }
+  .rotina-log-add{display:flex; gap:6px; margin-top:9px;}
+  .rotina-log-add input{ flex:1; font-family:'IBM Plex Sans', sans-serif; font-size:12.5px; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:7px 9px; }
+  .rotina-log-add button{ font-family:'IBM Plex Sans', sans-serif; font-size:12px; background:var(--ink); color:var(--card); border:none; border-radius:8px; padding:7px 11px; cursor:pointer; }
+  .rotina-mini-log{margin-top:8px; font-size:11.5px; color:var(--ink-soft);}
+  .rotina-mini-log div{display:flex; justify-content:space-between; padding:3px 0; border-top:1px dotted var(--line);}
+  .rotina-mini-log div:first-child{border-top:none;}
+  .rotina-mini-log button{background:none;border:none;color:var(--stamp);cursor:pointer;font-size:11px;}
+  .rotina-date{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-soft); margin-bottom:12px;}
+  .rotina-notice{
+    font-size:12px; color:var(--ink-soft); background:var(--stamp-soft); border-left:3px solid var(--stamp);
+    border-radius:8px; padding:9px 12px; margin:16px 0;
+  }
+
+  .rotina-summary{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; margin-bottom:18px;}
+  .rotina-summary h3{font-family:'Fraunces', serif; font-weight:600; font-size:15px; margin:0 0 2px;}
+  .rotina-summary .section-lead{margin:0 0 12px;}
+  .rotina-table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:4px;}
+  .rotina-table{border-collapse:collapse; width:100%;}
+  .rotina-table th, .rotina-table td{padding:7px 9px; text-align:center; border-bottom:1px solid var(--line); white-space:nowrap; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink);}
+  .rotina-table thead th{font-size:10.5px; color:var(--ink-soft); font-weight:500; font-family:'IBM Plex Mono', monospace;}
+  .rotina-table td.today, .rotina-table th.today{background:var(--stamp-soft);}
+  .rotina-table td.zero{color:var(--line);}
+  .rotina-table td:last-child, .rotina-table th:last-child{
+    text-align:center; position:sticky; right:0; background:var(--card);
+    font-size:16px; padding-left:12px; border-left:1px solid var(--line);
+  }
+
+  .type-select-row{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  @media (max-width:480px){.type-select-row{grid-template-columns:1fr;}}
+
+  .footer-note{ text-align:center; font-size:11.5px; color:var(--ink-soft); margin:28px 0 0; line-height:1.6; }
+  .loading{text-align:center; padding:60px 0; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; font-size:13px;}
+
+  .bottom-nav{ position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--card); border-top:1px solid var(--line); box-shadow:0 -4px 18px rgba(31,46,61,0.08); }
+  .bottom-nav-inner{ max-width:720px; margin:0 auto; display:flex; padding:8px 4px calc(8px + env(safe-area-inset-bottom)); }
+  .nav-btn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; background:none; border:none; cursor:pointer; color:var(--ink-soft); padding:6px 2px; border-radius:10px; font-family:'IBM Plex Sans', sans-serif; }
+  .nav-btn svg{width:20px; height:20px;}
+  .nav-btn span{font-size:9.5px; font-weight:500;}
+  .nav-btn[aria-selected="true"]{color:var(--stamp);}
+  .nav-btn:focus-visible{outline:2px solid var(--gold); outline-offset:-2px;}
+
+  #print-area{display:none;}
+  @media print{
+    .cover .pdf-btn, .profile-toggle, .devtop, .add-custom, .add-entry-btn, .filebtn, .removebtn, .clear-btn, .save-btn, .saved-flag, .chev,
+    .app-section, .bottom-nav, .bag-add-row, .presets, .stepper, .rotina-log-add{display:none !important;}
+    #print-area{display:block !important;}
+    body{background:#fff; padding:0;}
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="cover">
+    <h1>Tudo sobre Mamãe &amp; Bebê</h1>
+    <p class="sub">Consultas, exames, vacinas, medicamentos, desenvolvimento, rotina e outros momentos importantes da maternidade — tudo num só lugar.</p>
+    <button class="pdf-btn" id="pdf-btn" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+      Baixar PDF desta seção
+    </button>
+  </div>
+
+  <!-- ===== DESENVOLVIMENTO ===== -->
+  <section class="app-section" id="sec-desenvolvimento">
+    <div class="section-title"><h2>Desenvolvimento</h2></div>
+    <p class="section-lead">Nome, cor da página, nascimento, crescimento, marcos e dentição.</p>
+
+    <div class="devtop">
+      <div class="field-inline">Nome do bebê: <input type="text" id="baby-name-input" placeholder="ex.: Alice" maxlength="30"></div>
+      <div class="field-inline">Cor da página:
+        <div class="theme-opts" id="theme-opts">
+          <button type="button" class="theme-opt" data-theme="neutral" aria-pressed="true"><span class="swatch" style="background:#B23A2E;"></span>Neutro</button>
+          <button type="button" class="theme-opt" data-theme="blue" aria-pressed="false"><span class="swatch" style="background:#2E6E9E;"></span>Menino</button>
+          <button type="button" class="theme-opt" data-theme="pink" aria-pressed="false"><span class="swatch" style="background:#C25B78;"></span>Menina</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="birth-card" id="birth-card">
+      <h3>Nascimento</h3>
+      <p class="section-lead">Data, horário, peso e altura ao nascer.</p>
+      <div class="grid4">
+        <div class="field"><label>Data</label><input type="date" id="birth-date"></div>
+        <div class="field"><label>Horário</label><input type="time" id="birth-time"></div>
+        <div class="field"><label>Peso (kg)</label><input type="number" step="0.01" id="birth-weight" placeholder="ex.: 3.2"></div>
+        <div class="field"><label>Altura (cm)</label><input type="number" step="0.1" id="birth-height" placeholder="ex.: 49"></div>
+      </div>
+      <div class="row-actions"><button type="button" class="save-btn" id="birth-save">Salvar</button><span class="saved-flag" id="birth-flag">salvo ✓</span></div>
+      <div class="birth-summary" id="birth-summary"></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Crescimento</h3></div>
+      <p class="section-lead">Peso e altura registrados em cada consulta.</p>
+      <p class="chart-label">Peso</p>
+      <div class="chart-wrap"><div id="growth-chart-peso"></div></div>
+      <p class="chart-label">Altura</p>
+      <div class="chart-wrap"><div id="growth-chart-altura"></div></div>
+      <div id="growth-list"></div>
+      <button class="add-entry-btn" id="add-growth-btn" type="button">+ Adicionar registro de peso/altura</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Marcos importantes</h3></div>
+      <p class="section-lead">Momentos únicos que valem entrar para a história.</p>
+      <div class="presets" id="milestone-presets"></div>
+      <div id="milestones-list"></div>
+      <button class="add-entry-btn" id="add-milestone-btn" type="button">+ Adicionar marco</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Marcos de desenvolvimento</h3><span class="ms-progress" id="ms-progress"></span></div>
+      <p class="section-lead">Checklist por idade (inspirado nos marcos do CDC) — ○ ainda não · ◐ começando · ● conquistado. Toque para marcar, e abra para adicionar data, foto ou observação.</p>
+      <div id="ms-checklist"></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>🦷 Dentição</h3></div>
+      <p class="section-lead">Toque em um dente para registrar a data em que nasceu — a idade é calculada automaticamente.</p>
+      <div class="teeth-card">
+        <div id="teeth-svg-wrap"></div>
+        <div class="teeth-legend">
+          <span><i style="background:var(--stamp);border-color:var(--stamp);"></i>já nasceu</span>
+          <span><i style="background:var(--card);"></i>ainda não</span>
+        </div>
+        <div id="tooth-panel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONSULTAS ===== -->
+  <section class="app-section" id="sec-consultas" style="display:none;">
+    <div class="section-title"><h2>Consultas</h2></div>
+    <p class="section-lead">Consultas, sintomas, vitaminas e alergias.</p>
+    <div class="profile-toggle" id="profile-toggle-consultas">
+      <button type="button" class="ptab" data-profile="eu" aria-pressed="true">Eu</button>
+      <button type="button" class="ptab" data-profile="baby" aria-pressed="false" id="ptab-baby-consultas">Bebê</button>
+    </div>
+
+    <div class="subsection" style="margin-top:0;">
+      <div class="subsection-head"><h3>Consultas</h3></div>
+      <div id="consultas-list"></div>
+      <button class="add-entry-btn" id="add-consulta-btn" type="button">+ Adicionar consulta</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Sintomas e observações</h3></div>
+      <p class="section-lead">Anote para lembrar na próxima consulta.</p>
+      <div id="sintomas-list"></div>
+      <button class="add-entry-btn" id="add-sintoma-btn" type="button">+ Adicionar sintoma/observação</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Vitaminas e suplementos</h3></div>
+      <p class="section-lead">Acompanhe a evolução — ácido fólico, ferro, vitamina D e outros.</p>
+      <div class="presets" id="vit-presets"></div>
+      <div id="vitaminas-list"></div>
+      <button class="add-entry-btn" id="add-vitamina-btn" type="button">+ Adicionar vitamina/suplemento</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Alergias</h3></div>
+      <div class="chip-list" id="alergias-list"></div>
+      <div class="bag-add-row">
+        <input type="text" id="alergia-input" placeholder="ex.: Dipirona — urticária">
+        <button type="button" id="add-alergia-btn">Adicionar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VACINAS ===== -->
+  <section class="app-section" id="sec-vacinas" style="display:none;">
+    <div class="section-title"><h2>Vacinas</h2></div>
+    <p class="section-lead">Marque cada dose, anote onde foi aplicada, a marca e anexe o comprovante.</p>
+    <div class="profile-toggle" id="profile-toggle-vacinas">
+      <button type="button" class="ptab" data-profile="eu" aria-pressed="true">Eu</button>
+      <button type="button" class="ptab" data-profile="baby" aria-pressed="false" id="ptab-baby-vacinas">Bebê</button>
+    </div>
+    <div class="counters">
+      <div class="counter"><div class="ring" id="ring-eu" data-label="0/0" style="--pct:0"></div><div class="txt"><b>Eu</b>doses</div></div>
+      <div class="counter"><div class="ring" id="ring-baby" data-label="0/0" style="--pct:0"></div><div class="txt"><b id="baby-label-txt">Bebê</b>doses</div></div>
+    </div>
+    <div class="banner" id="due-banner" style="display:none;"></div>
+    <div id="content"><div class="loading">Abrindo caderneta…</div></div>
+    <button class="add-custom" id="add-custom-btn" type="button">+ Adicionar outra vacina (fora do calendário)</button>
+  </section>
+
+  <!-- ===== ROTINA ===== -->
+  <section class="app-section" id="sec-rotina" style="display:none;">
+    <div class="section-title"><h2>Rotina do bebê</h2></div>
+    <p class="section-lead">Um diário simples do dia a dia — some, edite a anotação e siga em frente.</p>
+    <div class="rotina-date" id="rotina-date"></div>
+    <div class="rotina-grid" id="rotina-grid"></div>
+    <div id="rotina-add-wrap"></div>
+    <p class="rotina-notice">Os lançamentos acima são sempre referentes ao dia de hoje.</p>
+    <div class="rotina-summary" id="rotina-summary"></div>
+  </section>
+
+  <!-- ===== MÃE ===== -->
+  <section class="app-section" id="sec-mae" style="display:none;">
+    <div class="section-title"><h2>Mãe</h2></div>
+    <p class="section-lead">Mala da maternidade, gestação, parto, pós-parto e acompanhamento.</p>
+
+    <div class="subsection" style="margin-top:0;">
+      <div class="subsection-head"><h3>Mala da maternidade</h3></div>
+      <p class="section-lead">Checklist inicial — marque, adicione ou remova o que quiser.</p>
+      <div id="bag-list"></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Gestação → Parto</h3></div>
+      <div class="grid3">
+        <div class="field"><label>Data da última menstruação (DUM)</label><input type="date" id="preg-dum"></div>
+        <div class="field"><label>Tipo de parto</label>
+          <select id="preg-tipo"><option value="normal">Normal / aguardando</option><option value="cesarea">Cesárea marcada</option></select>
+        </div>
+        <div class="field" id="preg-cesarea-field" style="display:none;"><label>Data marcada da cesárea</label><input type="date" id="preg-cesarea-date"></div>
+      </div>
+      <div class="row-actions"><button type="button" class="save-btn" id="preg-save">Salvar</button><span class="saved-flag" id="preg-flag">salvo ✓</span></div>
+      <div class="birth-summary" id="preg-summary"></div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Pós-parto</h3></div>
+      <p class="section-lead">Sangramento/lóquios, cicatrização, dor, medicamentos, pressão, retorno às atividades.</p>
+      <div id="posparto-list"></div>
+      <button class="add-entry-btn" id="add-posparto-btn" type="button">+ Adicionar registro</button>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-head"><h3>Acompanhamento</h3></div>
+      <p class="section-lead">Retorno ao ginecologista, exercícios, sexualidade/intimidade, autocuidado.</p>
+      <div id="acompanhamento-list"></div>
+      <button class="add-entry-btn" id="add-acompanhamento-btn" type="button">+ Adicionar registro</button>
+    </div>
+  </section>
+
+  <p class="footer-note">Os dados e comprovantes ficam salvos apenas neste dispositivo/conta, de forma privada.<br>Vacinas baseadas no Calendário Nacional 2026 (Ministério da Saúde) · vitaminas baseadas em recomendações gerais do MS/SBP — confirme sempre com seu médico ou pediatra.</p>
+</div>
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button class="nav-btn" data-section="desenvolvimento" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l5-6 4 3 5-7 4 5"/><path d="M3 20h18"/></svg>
+      <span>Desenvolv.</span>
+    </button>
+    <button class="nav-btn" data-section="rotina" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+      <span>Rotina</span>
+    </button>
+    <button class="nav-btn" data-section="vacinas" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18.5 2.5l3 3M4 20l3.5-3.5M13 4l7 7-3 3-7-7 3-3ZM8 9l7 7-2.5 2.5-7-7L8 9Z"/><path d="M6.5 15.5l-2 2M9.5 12.5l-1.6 1.6M12.5 9.5l-1.6 1.6"/></svg>
+      <span>Vacinas</span>
+    </button>
+    <button class="nav-btn" data-section="consultas" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v2h6V3M8.5 12h7M8.5 15.5h4.5"/></svg>
+      <span>Consultas</span>
+    </button>
+    <button class="nav-btn" data-section="mae" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.2"/><path d="M12 21c-4-4.5-6-8-6-11a6 6 0 0 1 12 0c0 3-2 6.5-6 11Z"/></svg>
+      <span>Mãe</span>
+    </button>
+  </div>
+</nav>
+
+<div id="print-area"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  var EU_ITEMS = [
+    {id:"eu_dtpa", period:"Gestação", name:"dTpa", disease:"Difteria, tétano e coqueluche"},
+    {id:"eu_flu", period:"Gestação", name:"Influenza (gripe)", disease:"Gripe — dose anual"},
+    {id:"eu_hepb", period:"Gestação", name:"Hepatite B", disease:"Se esquema não completo"},
+    {id:"eu_dt", period:"Gestação", name:"dT (dupla adulto)", disease:"Tétano e difteria"},
+    {id:"eu_covid", period:"Gestação", name:"Covid-19", disease:"Conforme calendário vigente"},
+    {id:"eu_vsr", period:"Gestação", name:"VSR", disease:"Vírus sincicial respiratório"}
+  ];
+
+  var BABY_ITEMS = [
+    {id:"b_hepb1", period:"Ao nascer", name:"Hepatite B — 1ª dose", disease:"Hepatite B e D"},
+    {id:"b_bcg", period:"Ao nascer", name:"BCG — dose única", disease:"Tuberculose grave e hanseníase"},
+    {id:"b_penta1", period:"2 meses", name:"Penta (DTP+Hib+HB) — 1ª dose", disease:"Difteria, tétano, coqueluche, Hib, hepatite B"},
+    {id:"b_vip1", period:"2 meses", name:"Poliomielite VIP — 1ª dose", disease:"Poliomielite"},
+    {id:"b_rota1", period:"2 meses", name:"Rotavírus — 1ª dose", disease:"Diarreia grave por rotavírus"},
+    {id:"b_pneu1", period:"2 meses", name:"Pneumocócica 20-valente — 1ª dose", disease:"Doenças pneumocócicas invasivas"},
+    {id:"b_meningc1", period:"3 meses", name:"Meningocócica C — 1ª dose", disease:"Meningite sorogrupo C"},
+    {id:"b_penta2", period:"4 meses", name:"Penta — 2ª dose", disease:"Difteria, tétano, coqueluche, Hib, hepatite B"},
+    {id:"b_vip2", period:"4 meses", name:"Poliomielite VIP — 2ª dose", disease:"Poliomielite"},
+    {id:"b_rota2", period:"4 meses", name:"Rotavírus — 2ª dose", disease:"Diarreia grave por rotavírus"},
+    {id:"b_pneu2", period:"4 meses", name:"Pneumocócica — 2ª dose", disease:"Doenças pneumocócicas invasivas"},
+    {id:"b_meningc2", period:"5 meses", name:"Meningocócica C — 2ª dose", disease:"Meningite sorogrupo C"},
+    {id:"b_penta3", period:"6 meses", name:"Penta — 3ª dose", disease:"Difteria, tétano, coqueluche, Hib, hepatite B"},
+    {id:"b_vip3", period:"6 meses", name:"Poliomielite VIP — 3ª dose", disease:"Poliomielite"},
+    {id:"b_covid1", period:"6 meses", name:"Covid-19 — 1ª dose", disease:"Formas graves de covid-19"},
+    {id:"b_flu", period:"6 meses+ (anual)", name:"Influenza (gripe)", disease:"Dose anual até os 6 anos"},
+    {id:"b_fa_excep", period:"6–8 meses", name:"Febre amarela (caso excepcional)", disease:"Somente em risco epidemiológico"},
+    {id:"b_covid2", period:"7 meses", name:"Covid-19 — 2ª dose", disease:"Formas graves de covid-19"},
+    {id:"b_covid3", period:"9 meses", name:"Covid-19 — 3ª dose", disease:"Formas graves de covid-19"},
+    {id:"b_fa1", period:"9 meses", name:"Febre amarela — 1 dose", disease:"Febre amarela"},
+    {id:"b_pneu_r", period:"12 meses", name:"Pneumocócica 20-valente — reforço", disease:"Doenças pneumocócicas invasivas"},
+    {id:"b_acwy", period:"12 meses", name:"Meningocócica ACWY", disease:"Meningite A, C, W-135, Y"},
+    {id:"b_scr1", period:"12 meses", name:"Tríplice viral (SCR) — 1ª dose", disease:"Sarampo, caxumba, rubéola"},
+    {id:"b_dtp_r1", period:"15 meses", name:"DTP — 1º reforço", disease:"Difteria, tétano, coqueluche"},
+    {id:"b_vip_r1", period:"15 meses", name:"Poliomielite VIP — 1º reforço", disease:"Poliomielite"},
+    {id:"b_scr2", period:"15 meses", name:"Tríplice viral (SCR) — 2ª dose", disease:"Sarampo, caxumba, rubéola"},
+    {id:"b_varic1", period:"15 meses", name:"Varicela — 1ª dose", disease:"Catapora"},
+    {id:"b_hepa", period:"15 meses", name:"Hepatite A — dose única", disease:"Hepatite A"},
+    {id:"b_dtp_r2", period:"4 anos", name:"DTP — 2º reforço", disease:"Difteria, tétano, coqueluche"},
+    {id:"b_vip_r2", period:"4 anos", name:"Poliomielite VIP — 2º reforço", disease:"Poliomielite"},
+    {id:"b_varic2", period:"4 anos", name:"Varicela — 2ª dose", disease:"Catapora"},
+    {id:"b_fa_r", period:"4 anos", name:"Febre amarela — reforço", disease:"Febre amarela"},
+    {id:"b_pneu_ind", period:"5 anos", name:"Pneumocócica 20-valente", disease:"Somente povos indígenas sem histórico"},
+    {id:"b_hpv", period:"9 anos", name:"HPV — dose única", disease:"Papilomavírus humano"}
+  ];
+
+  var PERIOD_OFFSET_DAYS = {
+    "Ao nascer":0, "2 meses":60, "3 meses":91, "4 meses":121, "5 meses":152,
+    "6 meses":182, "6 meses+ (anual)":182, "6–8 meses":182, "7 meses":213,
+    "9 meses":274, "12 meses":365, "15 meses":456, "4 anos":1461, "5 anos":1826, "9 anos":3287
+  };
+
+  var DEFAULT_BAG_ITEMS = [
+    {category:"Documentos", label:"RG, CPF ou CNH (sua e do acompanhante)"},
+    {category:"Documentos", label:"Cartão da gestante / carteira do pré-natal"},
+    {category:"Documentos", label:"Carteirinha do plano de saúde"},
+    {category:"Documentos", label:"Exames recentes e plano de parto (se houver)"},
+    {category:"Documentos", label:"Guia ou autorização de internação"},
+    {category:"Mãe", label:"Camisolas ou pijamas com abertura para amamentar"},
+    {category:"Mãe", label:"Sutiãs de amamentação"},
+    {category:"Mãe", label:"Absorventes pós-parto"},
+    {category:"Mãe", label:"Roupão e chinelos"},
+    {category:"Mãe", label:"Nécessaire de higiene pessoal"},
+    {category:"Mãe", label:"Roupa confortável para a alta"},
+    {category:"Mãe", label:"Carregador de celular (cabo longo)"},
+    {category:"Mãe", label:"Garrafa de água e snacks"},
+    {category:"Bebê", label:"Bodies manga curta e longa"},
+    {category:"Bebê", label:"Macacões e casaquinho"},
+    {category:"Bebê", label:"Toucas, luvas e meias"},
+    {category:"Bebê", label:"Fraldas descartáveis recém-nascido"},
+    {category:"Bebê", label:"Lenços umedecidos e algodão"},
+    {category:"Bebê", label:"Pomada para assaduras"},
+    {category:"Bebê", label:"Manta/cueiro"},
+    {category:"Bebê", label:"Roupinha de saída (para a alta)"},
+    {category:"Acompanhante", label:"Roupa confortável e uma muda extra"},
+    {category:"Acompanhante", label:"Itens de higiene pessoal e chinelos"},
+    {category:"Acompanhante", label:"Documentos pessoais"},
+    {category:"Acompanhante", label:"Lanches para as horas de espera"}
+  ];
+
+  var VIT_PRESETS = {
+    eu: ["Ácido fólico", "Ferro", "Vitamina D", "Cálcio", "Iodo", "Ômega 3"],
+    baby: ["Vitamina D", "Ferro (sulfato ferroso)", "Vitamina A", "Zinco"]
+  };
+
+  var MILESTONE_PRESETS = ["Primeiro sorriso","Rolou sozinho","Sentou sem apoio","Engatinhou","Primeiros passos","Primeira palavra","Primeiro dia na creche","Desfralde"];
+
+  var POSPARTO_TYPES = ["Sangramento/lóquios","Cicatrização","Dor/desconforto","Medicamentos","Pressão","Retorno às atividades","Outro"];
+  var ACOMP_TYPES = ["Retorno ao ginecologista","Retorno às atividades","Exercícios","Sexualidade/intimidade","Rotina de autocuidado","Outro"];
+
+  var ROTINA_EMOJI_PRESETS = ["🍼","🍽️","😴","🧷","🛁","💊","🌡️","🎵","📖","🧸","🚗","🩺","🦷","💧","🧴","➕"];
+  var DEFAULT_ROTINA_CATS = [
+    {key:"mamadas", label:"Mamadas", emoji:"🍼", type:"counter"},
+    {key:"alimentacao", label:"Alimentação", emoji:"🍽️", type:"counter"},
+    {key:"sono", label:"Sono", emoji:"😴", type:"counter"},
+    {key:"fraldas", label:"Fraldas", emoji:"🧷", type:"counter"},
+    {key:"banho", label:"Banho", emoji:"🛁", type:"counter"},
+    {key:"outro", label:"Outro", emoji:"➕", type:"counter"},
+    {key:"medicamentos", label:"Medicamentos", emoji:"💊", type:"log", placeholder:"ex.: Paracetamol 5 gotas"},
+    {key:"temperatura", label:"Temperatura", emoji:"🌡️", type:"log", placeholder:"ex.: 37.2 °C"}
+  ];
+
+  var MS_DATA = [
+    {period:"2 meses", items:[
+      ["Movimento","Levanta a cabeça por alguns segundos"], ["Movimento","Move braços e pernas"], ["Movimento","Começa a levar as mãos à boca"],
+      ["Comunicação","Chora para comunicar necessidades"], ["Comunicação","Produz sons"], ["Comunicação","Reage a vozes"], ["Comunicação","Começa a sorrir socialmente"],
+      ["Social","Olha para o rosto"], ["Social","Demonstra interesse pelas pessoas"], ["Social","Acalma-se com a voz ou colo"]
+    ]},
+    {period:"4 meses", items:[
+      ["Movimento","Segura melhor a cabeça"], ["Movimento","Alcança objetos"], ["Movimento","Leva objetos à boca"],
+      ["Comunicação","Balbucia"], ["Comunicação","Ri"],
+      ["Cognição","Observa objetos"], ["Social","Reconhece pessoas familiares"]
+    ]},
+    {period:"6 meses", items:[
+      ["Movimento","Rola"], ["Movimento","Começa a sentar com apoio"],
+      ["Comunicação","Responde a sons"], ["Comunicação","Demonstra diferentes emoções"],
+      ["Cognição","Procura objetos que chamam atenção"], ["Cognição","Explora com as mãos e boca"],
+      ["Social","Gosta de interagir"], ["Social","Demonstra entusiasmo"]
+    ]},
+    {period:"9 meses", items:[
+      ["Movimento","Senta sem apoio"], ["Movimento","Começa a se deslocar"], ["Movimento","Engatinha ou encontra outras formas de locomoção"], ["Movimento","Transfere objetos de uma mão para outra"], ["Movimento","Começa a usar os dedos para pegar objetos"],
+      ["Comunicação","Balbucia bastante"], ["Comunicação","Responde ao próprio nome"], ["Comunicação","Imita sons"], ["Comunicação","Usa gestos"],
+      ["Cognição","Procura objetos escondidos"], ["Cognição","Explora causa e efeito"], ["Cognição","Bate objetos"], ["Cognição","Joga objetos para observar o que acontece"],
+      ["Social","Demonstra preferência por pessoas conhecidas"], ["Social","Pode estranhar desconhecidos"], ["Social","Participa de brincadeiras como 'cadê-achou'"]
+    ]},
+    {period:"12 meses", items:[
+      ["Movimento","Fica em pé com apoio"], ["Movimento","Anda segurando nos móveis"], ["Movimento","Pode dar os primeiros passos"], ["Movimento","Usa pinça com os dedos"],
+      ["Comunicação","Entende palavras simples"], ["Comunicação","Aponta"], ["Comunicação","Imita sons"], ["Comunicação","Pode falar algumas palavras"],
+      ["Cognição","Procura objetos escondidos"], ["Cognição","Imita ações"], ["Cognição","Explora objetos de diferentes maneiras"],
+      ["Social","Imita gestos"], ["Social","Demonstra preferências"], ["Social","Interage em brincadeiras"]
+    ]},
+    {period:"15 meses", items:[
+      ["Movimento","Anda sozinho"], ["Movimento","Corre"], ["Movimento","Sobe em móveis"],
+      ["Linguagem","Fala palavras"], ["Linguagem","Junta palavras"],
+      ["Cognição","Imita tarefas"], ["Cognição","Resolve pequenos problemas"],
+      ["Social","Demonstra independência"], ["Social","Tem preferências claras"]
+    ]},
+    {period:"18 meses", items:[
+      ["Movimento","Chuta uma bola"], ["Movimento","Começa a subir escadas"], ["Movimento","Empilha objetos"],
+      ["Linguagem","Aumenta o vocabulário"], ["Linguagem","Nomeia pessoas e objetos"],
+      ["Cognição","Brinca de faz de conta"],
+      ["Social","Demonstra carinho"]
+    ]},
+    {period:"2 anos", items:[
+      ["Movimento","Rabisca"], ["Movimento","Usa colher com mais autonomia"],
+      ["Linguagem","Segue instruções simples"], ["Linguagem","Aponta para pedir algo"],
+      ["Cognição","Identifica objetos"], ["Cognição","Começa a entender conceitos simples"],
+      ["Social","Pode apresentar frustração e birras"], ["Social","Começa a brincar de forma mais interativa"]
+    ]},
+    {period:"2 anos e meio", items:[
+      ["Movimento","Corre melhor"], ["Movimento","Salta"], ["Movimento","Sobe e desce escadas"],
+      ["Linguagem","Forma frases"], ["Linguagem","Faz perguntas"], ["Linguagem","Conta pequenas coisas"],
+      ["Cognição","Faz jogos simples"], ["Cognição","Classifica objetos"],
+      ["Social","Começa a brincar perto/junto de outras crianças"], ["Social","Demonstra preferências"]
+    ]},
+    {period:"3 anos", items:[
+      ["Movimento","Arremessa bola"], ["Movimento","Pedala triciclo"], ["Movimento","Começa a se vestir com ajuda"],
+      ["Linguagem","Aprende muitas palavras"], ["Linguagem","É compreendido com mais facilidade"],
+      ["Cognição","Reconhece cores e formas"], ["Cognição","Faz brincadeiras de faz de conta mais elaboradas"],
+      ["Social","Aprende a esperar"], ["Social","Começa a compreender regras simples"]
+    ]},
+    {period:"4 anos", items:[
+      ["Movimento","Usa tesoura com supervisão"], ["Movimento","Corre e pula com mais coordenação"], ["Movimento","Consegue subir escadas alternando os pés"],
+      ["Cognição","Desenha formas simples"], ["Cognição","Participa de brincadeiras imaginativas"],
+      ["Linguagem","Fala frases mais complexas"], ["Linguagem","Conta histórias simples"], ["Linguagem","Faz muitas perguntas"],
+      ["Social","Começa a compreender melhor sentimentos"], ["Social","Interage mais com outras crianças"]
+    ]},
+    {period:"5 anos", items:[
+      ["Movimento","Pula em um pé"], ["Movimento","Corre e muda de direção"], ["Movimento","Usa lápis com maior controle"],
+      ["Cognição","Desenha pessoas e formas"], ["Cognição","Começa a escrever algumas letras"], ["Cognição","Reconhece números e algumas letras"],
+      ["Linguagem","Conta histórias mais completas"],
+      ["Social","Segue regras de jogos"], ["Social","Demonstra maior autonomia"], ["Social","Faz amizades e brincadeiras cooperativas"]
+    ]}
+  ];
+  var MS_ITEMS = [];
+  MS_DATA.forEach(function(p){
+    p.items.forEach(function(it, i){
+      MS_ITEMS.push({id: "ms_" + p.period.replace(/\s/g,"") + "_" + i, period:p.period, cat:it[0], text:it[1]});
+    });
+  });
+
+  var TOOTH_NAMES = ["2º molar","1º molar","Canino","Incisivo lateral","Incisivo central","Incisivo central","Incisivo lateral","Canino","1º molar","2º molar"];
+  var TEETH = [];
+  TOOTH_NAMES.forEach(function(n,i){ TEETH.push({id:"u"+i, arch:"upper", label:"Superior — " + n, idx:i}); });
+  TOOTH_NAMES.forEach(function(n,i){ TEETH.push({id:"l"+i, arch:"lower", label:"Inferior — " + n, idx:i}); });
+
+  var SCHEDULES = {eu: EU_ITEMS, baby: BABY_ITEMS};
+  var STORAGE_KEYS = {eu: "family-vax:eu", baby: "family-vax:baby", settings: "family-vax:settings"};
+
+  var state = {
+    eu: {records:{}, custom:[], label:"Eu", consultas:[], vitaminas:[], alergias:[], sintomas:[], bag:null,
+         pregnancy:{dum:"", tipo:"normal", cesareaDate:""}, posparto:[], acompanhamento:[]},
+    baby: {records:{}, custom:[], label:"Bebê", growth:[], vitaminas:[], alergias:[], sintomas:[],
+           birth:{date:"",time:"",weight:"",height:""}, milestones:[], teeth:{}, milestoneChecklist:{},
+           rotina:{date:"", counts:{}, notas:{}}, rotinaHistory:[], rotinaLogs:{medicamentos:[], temperatura:[]}, rotinaCats:null}
+  };
+  var currentSection = "desenvolvimento";
+  var currentProfile = "eu";
+  var openRowId = null;
+  var openToothId = null;
+  var openMsId = null;
+  var addingConsulta = false, addingGrowth = false, addingVitamina = false, addingSintoma = false, addingMilestone = false;
+  var addingPosparto = false, addingAcompanhamento = false;
+  var milestonePrefill = "";
+  var editingRotinaCat = null;
+  var addingRotinaCat = false;
+
+  var contentEl = document.getElementById("content");
+
+  function emptyProfile(profile, label){
+    return profile === "eu"
+      ? {records:{}, custom:[], label:label, consultas:[], vitaminas:[], alergias:[], sintomas:[], bag:null,
+         pregnancy:{dum:"", tipo:"normal", cesareaDate:""}, posparto:[], acompanhamento:[]}
+      : {records:{}, custom:[], label:label, growth:[], vitaminas:[], alergias:[], sintomas:[],
+         birth:{date:"",time:"",weight:"",height:""}, milestones:[], teeth:{}, milestoneChecklist:{},
+         rotina:{date:"", counts:{}, notas:{}}, rotinaHistory:[], rotinaLogs:{medicamentos:[], temperatura:[]}, rotinaCats:null};
+  }
+
+  function todayISO(){
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+  }
+
+  async function loadAll(){
+    try{
+      var euRes = await safeGet(STORAGE_KEYS.eu);
+      state.eu = euRes ? JSON.parse(euRes.value) : emptyProfile("eu", "Eu");
+    }catch(e){ state.eu = emptyProfile("eu", "Eu"); }
+    if(!state.eu.consultas) state.eu.consultas = [];
+    if(!state.eu.vitaminas) state.eu.vitaminas = [];
+    if(!state.eu.alergias) state.eu.alergias = [];
+    if(!state.eu.sintomas) state.eu.sintomas = [];
+    if(!state.eu.pregnancy) state.eu.pregnancy = {dum:"", tipo:"normal", cesareaDate:""};
+    if(!state.eu.posparto) state.eu.posparto = [];
+    if(!state.eu.acompanhamento) state.eu.acompanhamento = [];
+    if(!state.eu.bag){ state.eu.bag = DEFAULT_BAG_ITEMS.map(function(it, i){ return {id:"bag_"+i, category:it.category, label:it.label, checked:false}; }); }
+
+    try{
+      var babyRes = await safeGet(STORAGE_KEYS.baby);
+      state.baby = babyRes ? JSON.parse(babyRes.value) : emptyProfile("baby", "Bebê");
+    }catch(e){ state.baby = emptyProfile("baby", "Bebê"); }
+    if(!state.baby.growth) state.baby.growth = [];
+    if(!state.baby.vitaminas) state.baby.vitaminas = [];
+    if(!state.baby.alergias) state.baby.alergias = [];
+    if(!state.baby.sintomas) state.baby.sintomas = [];
+    if(!state.baby.birth) state.baby.birth = {date: state.baby.birthdate || "", time:"", weight:"", height:""};
+    if(!state.baby.milestones) state.baby.milestones = [];
+    if(!state.baby.milestoneChecklist) state.baby.milestoneChecklist = {};
+    if(!state.baby.teeth) state.baby.teeth = {};
+    if(!state.baby.rotina) state.baby.rotina = {date:"", counts:{}, notas:{}};
+    if(!state.baby.rotinaHistory) state.baby.rotinaHistory = [];
+    if(!state.baby.rotinaLogs) state.baby.rotinaLogs = {medicamentos:[], temperatura:[]};
+    if(!state.baby.rotinaCats || !state.baby.rotinaCats.length){ state.baby.rotinaCats = JSON.parse(JSON.stringify(DEFAULT_ROTINA_CATS)); }
+
+    ensureRotinaDay();
+
+    document.getElementById("baby-name-input").value = (state.baby.label === "Bebê") ? "" : state.baby.label;
+    document.getElementById("baby-label-txt").textContent = state.baby.label || "Bebê";
+    document.getElementById("ptab-baby-consultas").textContent = state.baby.label || "Bebê";
+    document.getElementById("ptab-baby-vacinas").textContent = state.baby.label || "Bebê";
+    document.getElementById("birth-date").value = state.baby.birth.date || "";
+    document.getElementById("birth-time").value = state.baby.birth.time || "";
+    document.getElementById("birth-weight").value = state.baby.birth.weight || "";
+    document.getElementById("birth-height").value = state.baby.birth.height || "";
+    document.getElementById("preg-dum").value = state.eu.pregnancy.dum || "";
+    document.getElementById("preg-tipo").value = state.eu.pregnancy.tipo || "normal";
+    document.getElementById("preg-cesarea-date").value = state.eu.pregnancy.cesareaDate || "";
+    document.getElementById("preg-cesarea-field").style.display = state.eu.pregnancy.tipo === "cesarea" ? "block" : "none";
+
+    try{
+      var settingsRes = await safeGet(STORAGE_KEYS.settings);
+      var theme = settingsRes ? JSON.parse(settingsRes.value).theme : "neutral";
+      applyTheme(theme || "neutral");
+    }catch(e){ applyTheme("neutral"); }
+
+    render();
+  }
+
+  function ensureRotinaDay(){
+    var today = todayISO();
+    if(state.baby.rotina.date !== today){
+      if(state.baby.rotina.date){
+        var hasCounts = Object.keys(state.baby.rotina.counts||{}).some(function(k){ return state.baby.rotina.counts[k] > 0; });
+        if(hasCounts){
+          state.baby.rotinaHistory = (state.baby.rotinaHistory||[]).filter(function(h){ return h.date !== state.baby.rotina.date; });
+          state.baby.rotinaHistory.push({date: state.baby.rotina.date, counts: state.baby.rotina.counts});
+        }
+      }
+      state.baby.rotina = {date: today, counts:{}, notas: state.baby.rotina.notas || {}};
+      persist("baby");
+    }
+  }
+
+  var LS_PREFIX = "mamae-bebe:";
+  function hasNativeStorage(){
+    return typeof window !== "undefined" && window.storage && typeof window.storage.get === "function" && typeof window.storage.set === "function";
+  }
+  async function storageGet(key){
+    if(hasNativeStorage()){
+      try{ return await window.storage.get(key, false); } catch(e){ return null; }
+    }
+    try{
+      var raw = localStorage.getItem(LS_PREFIX + key);
+      return raw === null ? null : {key:key, value:raw, shared:false};
+    }catch(e){ return null; }
+  }
+  async function storageSet(key, value){
+    if(hasNativeStorage()){
+      try{ await window.storage.set(key, value, false); return true; } catch(e){ return false; }
+    }
+    try{ localStorage.setItem(LS_PREFIX + key, value); return true; } catch(e){ return false; }
+  }
+
+  async function safeGet(key){
+    return await storageGet(key);
+  }
+
+  async function persist(profile){
+    var ok = await storageSet(STORAGE_KEYS[profile], JSON.stringify(state[profile]));
+    if(!ok) console.error("Erro ao salvar:", profile);
+    return ok;
+  }
+
+  function applyTheme(theme){
+    document.body.setAttribute("data-theme", theme === "neutral" ? "" : theme);
+    document.querySelectorAll(".theme-opt").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-theme") === theme);
+    });
+  }
+
+  document.getElementById("theme-opts").addEventListener("click", async function(e){
+    var btn = e.target.closest(".theme-opt");
+    if(!btn) return;
+    var theme = btn.getAttribute("data-theme");
+    applyTheme(theme);
+    await storageSet(STORAGE_KEYS.settings, JSON.stringify({theme:theme}));
+  });
+
+  function allItems(profile){ return SCHEDULES[profile].concat(state[profile].custom); }
+
+  function updateCounters(){
+    ["eu","baby"].forEach(function(p){
+      var items = allItems(p);
+      var total = items.length;
+      var done = items.filter(function(it){ var r = state[p].records[it.id]; return r && r.taken; }).length;
+      var ring = document.getElementById(p === "eu" ? "ring-eu" : "ring-baby");
+      var pct = total ? Math.round((done/total)*100) : 0;
+      ring.style.setProperty("--pct", pct);
+      ring.setAttribute("data-label", done + "/" + total);
+    });
+  }
+
+  function groupByPeriod(items){
+    var groups = [], map = {};
+    items.forEach(function(it){
+      if(!map[it.period]){ map[it.period] = []; groups.push(it.period); }
+      map[it.period].push(it);
+    });
+    return groups.map(function(p){ return {period:p, items:map[p]}; });
+  }
+
+  function fmtDate(d){
+    if(!d) return "";
+    var parts = d.split("-");
+    if(parts.length !== 3) return d;
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
+  }
+  var WEEKDAYS = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  function weekdayOf(dateStr){
+    if(!dateStr) return "";
+    var d = new Date(dateStr + "T00:00:00");
+    return WEEKDAYS[d.getDay()];
+  }
+  function addDays(dateStr, days){ var d = new Date(dateStr + "T00:00:00"); d.setDate(d.getDate() + days); return d; }
+  function toISO(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  function relDays(target){ var today = new Date(); today.setHours(0,0,0,0); return Math.round((target - today) / 86400000); }
+
+  function formatAge(days){
+    if(days < 0) return "";
+    if(days < 31) return days + (days===1 ? " dia" : " dias");
+    var months = Math.floor(days/30.44);
+    if(months < 24) return months + (months===1 ? " mês" : " meses");
+    var years = Math.floor(months/12);
+    var rem = months % 12;
+    return years + (years===1?" ano":" anos") + (rem ? " e " + rem + (rem===1?" mês":" meses") : "");
+  }
+
+  function dueInfo(item){
+    var bd = state.baby.birth && state.baby.birth.date;
+    if(!bd || !(item.period in PERIOD_OFFSET_DAYS)) return null;
+    var due = addDays(bd, PERIOD_OFFSET_DAYS[item.period]);
+    return {date: due, iso: toISO(due), daysFromNow: relDays(due)};
+  }
+
+  function escapeHtml(s){ return String(s||"").replace(/[&<>]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+  function escapeAttr(s){ return String(s||"").replace(/"/g, "&quot;"); }
+  function cssEscape(s){ return s.replace(/[^a-zA-Z0-9_-]/g, ""); }
+  function infoIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>'; }
+  function warnIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.7 18a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>'; }
+  function checkIcon(){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>'; }
+
+  document.querySelectorAll(".nav-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      currentSection = btn.getAttribute("data-section");
+      openRowId = null; openToothId = null;
+      addingConsulta = false; addingGrowth = false; addingVitamina = false; addingSintoma = false; addingMilestone = false;
+      addingPosparto = false; addingAcompanhamento = false;
+      render();
+      window.scrollTo({top:0, behavior:"smooth"});
+    });
+  });
+
+  ["profile-toggle-consultas","profile-toggle-vacinas"].forEach(function(id){
+    document.getElementById(id).addEventListener("click", function(e){
+      var btn = e.target.closest(".ptab");
+      if(!btn) return;
+      currentProfile = btn.getAttribute("data-profile");
+      openRowId = null;
+      render();
+    });
+  });
+
+  var SECTION_IDS = {desenvolvimento:"sec-desenvolvimento", consultas:"sec-consultas", vacinas:"sec-vacinas", rotina:"sec-rotina", mae:"sec-mae"};
+
+  function render(){
+    document.querySelectorAll(".nav-btn").forEach(function(btn){
+      btn.setAttribute("aria-selected", btn.getAttribute("data-section") === currentSection);
+    });
+    document.querySelectorAll(".app-section").forEach(function(sec){ sec.style.display = "none"; });
+    var active = document.getElementById(SECTION_IDS[currentSection]);
+    if(active) active.style.display = "block";
+
+    document.querySelectorAll("#profile-toggle-consultas .ptab, #profile-toggle-vacinas .ptab").forEach(function(btn){
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-profile") === currentProfile);
+    });
+
+    if(currentSection === "desenvolvimento"){ renderBirthSummary(); renderGrowth(); renderMilestones(); renderDevMilestones(); renderTeeth(); }
+    if(currentSection === "consultas"){ renderConsultas(); renderSintomas(); renderVitaminas(); renderAlergias(); }
+    if(currentSection === "vacinas"){ renderVacinas(); }
+    if(currentSection === "rotina"){ ensureRotinaDay(); renderRotina(); }
+    if(currentSection === "mae"){ renderBag(); renderPregnancy(); renderPosparto(); renderAcompanhamento(); }
+  }
+
+  function renderBanner(){
+    var banner = document.getElementById("due-banner");
+    if(currentProfile !== "baby"){ banner.style.display = "none"; return; }
+    if(!state.baby.birth || !state.baby.birth.date){
+      banner.style.display = "flex"; banner.className = "banner";
+      banner.innerHTML = infoIcon() + '<div><b>Adicione a data de nascimento</b>Preencha o card "Nascimento" em Desenvolvimento para calcular as datas previstas de cada dose.</div>';
+      return;
+    }
+    var items = allItems("baby");
+    var pending = items.filter(function(it){ var r = state.baby.records[it.id]; return !(r && r.taken); });
+    var withDue = pending.map(function(it){ return {item:it, due:dueInfo(it)}; }).filter(function(x){ return x.due; });
+    var overdue = withDue.filter(function(x){ return x.due.daysFromNow < 0; });
+    var upcoming = withDue.filter(function(x){ return x.due.daysFromNow >= 0; }).sort(function(a,b){ return a.due.daysFromNow - b.due.daysFromNow; });
+
+    banner.style.display = "flex";
+    if(overdue.length){
+      overdue.sort(function(a,b){ return a.due.daysFromNow - b.due.daysFromNow; });
+      banner.className = "banner";
+      banner.innerHTML = warnIcon() + '<div><b>' + overdue.length + ' vacina' + (overdue.length>1?'s':'') + ' atrasada' + (overdue.length>1?'s':'') + '</b>' +
+        escapeHtml(overdue[0].item.name) + ' estava prevista para ' + fmtDate(overdue[0].due.iso) + (overdue.length>1 ? ' e outras.' : '.') + '</div>';
+    } else if(upcoming.length){
+      banner.className = "banner ok";
+      banner.innerHTML = checkIcon() + '<div><b>Próxima dose prevista</b>' + escapeHtml(upcoming[0].item.name) + ' — ' + fmtDate(upcoming[0].due.iso) +
+        ' (' + (upcoming[0].due.daysFromNow === 0 ? 'hoje' : 'em ' + upcoming[0].due.daysFromNow + ' dias') + ')</div>';
+    } else {
+      banner.className = "banner ok";
+      banner.innerHTML = checkIcon() + '<div><b>Calendário em dia</b>Todas as doses previstas já foram registradas.</div>';
+    }
+  }
+
+  function renderVacinas(){
+    var items = allItems(currentProfile);
+    var groups = groupByPeriod(items);
+    var html = "";
+    groups.forEach(function(g){
+      html += '<div class="period"><div class="period-head"><span class="age">' + escapeHtml(g.period) + '</span><span class="leader"></span></div>';
+      g.items.forEach(function(it){
+        var rec = state[currentProfile].records[it.id] || {};
+        var isOpen = openRowId === it.id;
+        var isDone = !!rec.taken;
+        var due = currentProfile === "baby" ? dueInfo(it) : null;
+        var isOverdue = !isDone && due && due.daysFromNow < 0;
+        html += rowHtml(it, rec, isOpen, isDone, isOverdue, due);
+      });
+      html += '</div>';
+    });
+    contentEl.innerHTML = html || '<div class="loading">Nenhum item ainda.</div>';
+    updateCounters();
+    renderBanner();
+    attachRowEvents();
+  }
+
+  function rowHtml(it, rec, isOpen, isDone, isOverdue, due){
+    var statusTxt = isDone ? fmtDate(rec.date) : (isOverdue ? "atrasada" : (due ? "prevista " + fmtDate(due.iso) : "Pendente"));
+    return '' +
+    '<div class="row ' + (isDone ? "done " : "") + (isOverdue ? "overdue " : "") + (isOpen ? "open" : "") + '" data-id="' + it.id + '">' +
+      '<div class="row-head" tabindex="0" role="button" aria-expanded="' + isOpen + '">' +
+        stampSvg(isDone, isOverdue) +
+        '<div class="row-info"><div class="name">' + escapeHtml(it.name) + '</div><div class="disease">' + escapeHtml(it.disease || "") + '</div></div>' +
+        '<div class="row-status">' + escapeHtml(statusTxt) + '</div>' +
+        chevSvg() +
+      '</div>' +
+      '<div class="row-body">' + rowBodyHtml(it, rec) + '</div>' +
+    '</div>';
+  }
+
+  function stampSvg(done, overdue){
+    if(done){ return '<div class="stamp-mark"><svg viewBox="0 0 40 40"><circle class="ring-done" cx="20" cy="20" r="16.5"/><path class="check" d="M13 20.5l4.5 4.5L27 15"/></svg></div>'; }
+    return '<div class="stamp-mark"><svg viewBox="0 0 40 40"><circle class="' + (overdue ? "ring-overdue" : "ring-empty") + '" cx="20" cy="20" r="16.5"/></svg></div>';
+  }
+  function chevSvg(){ return '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'; }
+
+  function rowBodyHtml(it, rec){
+    var thumb = rec.fileDataUrl
+      ? '<img class="thumb" src="' + rec.fileDataUrl + '" alt="Comprovante">'
+      : '<div class="thumb placeholder"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L15 15"/><circle cx="16" cy="9" r="1.5"/></svg></div>';
+    return '' +
+    '<div class="grid2">' +
+      '<div class="field"><label for="date-' + it.id + '">Data</label><input type="date" id="date-' + it.id + '" value="' + (rec.date||"") + '"></div>' +
+      '<div class="field"><label for="local-' + it.id + '">Local</label><input type="text" id="local-' + it.id + '" placeholder="ex.: UBS Jardim Europa" value="' + escapeAttr(rec.local||"") + '"></div>' +
+    '</div>' +
+    '<div class="field"><label for="marca-' + it.id + '">Marca / lote (opcional)</label><input type="text" id="marca-' + it.id + '" placeholder="ex.: Pentaxim, lote AB1234" value="' + escapeAttr(rec.marca||"") + '"></div>' +
+    '<div class="field"><label for="obs-' + it.id + '">Observação</label><textarea id="obs-' + it.id + '" placeholder="reação, quem aplicou, algo a lembrar...">' + escapeHtml(rec.obs||"") + '</textarea></div>' +
+    '<div class="proof">' + thumb +
+      '<div class="meta">' + (rec.fileName ? '<b>' + escapeHtml(rec.fileName) + '</b>Comprovante anexado' : 'Nenhum comprovante anexado') + '</div>' +
+      '<label class="filebtn">Anexar foto<input type="file" accept="image/*" class="proof-input" data-id="' + it.id + '"></label>' +
+      (rec.fileDataUrl ? '<button type="button" class="removebtn" data-remove-proof="' + it.id + '">remover</button>' : '') +
+    '</div>' +
+    '<div class="row-actions">' +
+      '<button type="button" class="save-btn" data-save="' + it.id + '">Salvar</button>' +
+      (rec.taken ? '<button type="button" class="clear-btn" data-clear="' + it.id + '">limpar registro</button>' : '') +
+      '<span class="saved-flag" id="flag-' + it.id + '">salvo ✓</span>' +
+    '</div>';
+  }
+
+  function attachRowEvents(){
+    contentEl.querySelectorAll(".row-head").forEach(function(head){
+      head.addEventListener("click", function(){ toggleRow(head.closest(".row").dataset.id); });
+      head.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); toggleRow(head.closest(".row").dataset.id); } });
+    });
+    contentEl.querySelectorAll("[data-save]").forEach(function(btn){ btn.addEventListener("click", function(){ saveRow(btn.getAttribute("data-save")); }); });
+    contentEl.querySelectorAll("[data-clear]").forEach(function(btn){ btn.addEventListener("click", function(){ clearRow(btn.getAttribute("data-clear")); }); });
+    contentEl.querySelectorAll(".proof-input").forEach(function(inp){ inp.addEventListener("change", function(){ handleFile(inp); }); });
+    contentEl.querySelectorAll("[data-remove-proof]").forEach(function(btn){ btn.addEventListener("click", function(){ removeProof(btn.getAttribute("data-remove-proof")); }); });
+  }
+
+  function toggleRow(id){
+    openRowId = (openRowId === id) ? null : id;
+    render();
+    if(openRowId){
+      var el = contentEl.querySelector('.row[data-id="' + cssEscape(openRowId) + '"]');
+      if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    }
+  }
+
+  function getRowDraft(id){
+    var rec = state[currentProfile].records[id] || {};
+    var dateEl = document.getElementById("date-" + id);
+    var localEl = document.getElementById("local-" + id);
+    var marcaEl = document.getElementById("marca-" + id);
+    var obsEl = document.getElementById("obs-" + id);
+    return {
+      date: dateEl ? dateEl.value : (rec.date||""), local: localEl ? localEl.value : (rec.local||""),
+      marca: marcaEl ? marcaEl.value : (rec.marca||""), obs: obsEl ? obsEl.value : (rec.obs||""),
+      fileDataUrl: rec.fileDataUrl || null, fileName: rec.fileName || null
+    };
+  }
+
+  async function saveRow(id){
+    var draft = getRowDraft(id);
+    draft.taken = !!draft.date;
+    state[currentProfile].records[id] = draft;
+    var ok = await persist(currentProfile);
+    var flag = document.getElementById("flag-" + id);
+    if(flag){ flag.textContent = ok ? "salvo ✓" : "erro ao salvar"; flag.classList.add("show"); setTimeout(function(){ flag.classList.remove("show"); }, 1800); }
+    render();
+  }
+
+  async function clearRow(id){
+    if(!confirm("Limpar este registro (data, local, observações e comprovante)?")) return;
+    delete state[currentProfile].records[id];
+    await persist(currentProfile);
+    render();
+  }
+
+  function removeProof(id){
+    var rec = state[currentProfile].records[id];
+    if(rec){ rec.fileDataUrl = null; rec.fileName = null; }
+    render();
+  }
+
+  function handleFile(inputEl){
+    var id = inputEl.getAttribute("data-id");
+    var file = inputEl.files && inputEl.files[0];
+    if(!file) return;
+    resizeImageFile(file, function(dataUrl){
+      if(!state[currentProfile].records[id]) state[currentProfile].records[id] = {};
+      state[currentProfile].records[id].fileDataUrl = dataUrl;
+      state[currentProfile].records[id].fileName = file.name;
+      render();
+      var el = contentEl.querySelector('.row[data-id="' + cssEscape(id) + '"]');
+      if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    });
+  }
+
+  function resizeImageFile(file, cb){
+    var reader = new FileReader();
+    reader.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var maxDim = 900, w = img.width, h = img.height;
+        if(w > maxDim || h > maxDim){ if(w > h){ h = Math.round(h * (maxDim/w)); w = maxDim; } else { w = Math.round(w * (maxDim/h)); h = maxDim; } }
+        var canvas = document.createElement("canvas");
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        cb(canvas.toDataURL("image/jpeg", 0.72));
+      };
+      img.onerror = function(){ alert("Não foi possível ler essa imagem. Tente outro arquivo."); };
+      img.src = reader.result;
+    };
+    reader.onerror = function(){ alert("Erro ao ler o arquivo."); };
+    reader.readAsDataURL(file);
+  }
+
+  document.getElementById("add-custom-btn").addEventListener("click", async function(){
+    var name = prompt("Nome da vacina:");
+    if(!name) return;
+    var period = prompt("Em que fase/idade? (ex.: 6 anos, Reforço 2027...)", "Outra");
+    var id = "custom_" + Date.now();
+    state[currentProfile].custom.push({id:id, period: period || "Outra", name:name, disease:""});
+    await persist(currentProfile);
+    openRowId = id;
+    render();
+  });
+
+  var babyNameInput = document.getElementById("baby-name-input");
+  var renameTimer = null;
+  babyNameInput.addEventListener("input", function(){
+    clearTimeout(renameTimer);
+    var val = babyNameInput.value.trim();
+    renameTimer = setTimeout(async function(){
+      state.baby.label = val || "Bebê";
+      document.getElementById("baby-label-txt").textContent = state.baby.label;
+      document.getElementById("ptab-baby-consultas").textContent = state.baby.label;
+      document.getElementById("ptab-baby-vacinas").textContent = state.baby.label;
+      await persist("baby");
+    }, 500);
+  });
+
+  function renderBirthSummary(){
+    var b = state.baby.birth || {};
+    var wrap = document.getElementById("birth-summary");
+    if(!b.date){ wrap.innerHTML = ""; return; }
+    var parts = ['<span><b>' + fmtDate(b.date) + '</b> (' + weekdayOf(b.date) + ')</span>'];
+    if(b.time) parts.push('<span><b>' + b.time + '</b></span>');
+    if(b.weight) parts.push('<span><b>' + b.weight + ' kg</b></span>');
+    if(b.height) parts.push('<span><b>' + b.height + ' cm</b></span>');
+    wrap.innerHTML = parts.join("");
+  }
+
+  document.getElementById("birth-save").addEventListener("click", async function(){
+    state.baby.birth = {
+      date: document.getElementById("birth-date").value, time: document.getElementById("birth-time").value,
+      weight: document.getElementById("birth-weight").value, height: document.getElementById("birth-height").value
+    };
+    var ok = await persist("baby");
+    var flag = document.getElementById("birth-flag");
+    flag.textContent = ok ? "salvo ✓" : "erro ao salvar"; flag.classList.add("show");
+    setTimeout(function(){ flag.classList.remove("show"); }, 1800);
+    renderBirthSummary();
+  });
+
+  function renderGrowth(){
+    var list = document.getElementById("growth-list");
+    var entries = (state.baby.growth || []).slice().sort(function(a,b){ return (a.date||"").localeCompare(b.date||""); });
+    document.getElementById("growth-chart-peso").innerHTML = lineChartSvg(entries, "peso", "kg");
+    document.getElementById("growth-chart-altura").innerHTML = lineChartSvg(entries, "altura", "cm");
+
+    var html = "";
+    entries.slice().reverse().forEach(function(g){
+      var parts = [];
+      if(g.peso) parts.push(g.peso + " kg");
+      if(g.altura) parts.push(g.altura + " cm");
+      html += '<div class="entry-card">' +
+        '<div class="entry-top"><span class="entry-title">' + parts.join(" · ") + '</span><span class="entry-date">' + fmtDate(g.date) + '</span></div>' +
+        (g.obs ? '<div class="entry-detail">' + escapeHtml(g.obs) + '</div>' : '') +
+        '<div class="entry-actions"><button type="button" data-del-growth="' + g.id + '">excluir</button></div>' +
+      '</div>';
+    });
+    list.innerHTML = html + (addingGrowth ? growthFormHtml() : "");
+    if(addingGrowth) attachGrowthFormEvents();
+    list.querySelectorAll("[data-del-growth]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir este registro?")) return;
+        var id = btn.getAttribute("data-del-growth");
+        state.baby.growth = state.baby.growth.filter(function(g){ return g.id !== id; });
+        await persist("baby");
+        renderGrowth();
+      });
+    });
+  }
+
+  function lineChartSvg(entries, field, unit){
+    var withVal = entries.filter(function(g){ return g[field]; });
+    if(withVal.length < 2){ return '<div class="chart-empty">Adicione ao menos 2 registros de ' + (field==="peso"?"peso":"altura") + ' para ver a curva.</div>'; }
+    var w = 600, h = 90, pad = 10;
+    var vals = withVal.map(function(g){ return parseFloat(g[field]); });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if(min === max){ min -= 1; max += 1; }
+    var stepX = (w - pad*2) / (withVal.length - 1);
+    var pts = withVal.map(function(g, i){
+      var x = pad + i*stepX;
+      var y = h - pad - ((parseFloat(g[field]) - min) / (max - min)) * (h - pad*2);
+      return x.toFixed(1) + "," + y.toFixed(1);
+    });
+    var circles = withVal.map(function(g, i){ var c = pts[i].split(","); return '<circle cx="' + c[0] + '" cy="' + c[1] + '" r="2.6" fill="var(--stamp)"/>'; }).join("");
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none">' +
+      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="var(--stamp)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + circles + '</svg>' +
+      '<div style="display:flex;justify-content:space-between;font-family:\'IBM Plex Mono\',monospace;font-size:11px;color:var(--ink-soft);margin-top:4px;">' +
+      '<span>' + min.toFixed(1) + ' ' + unit + '</span><span>' + max.toFixed(1) + ' ' + unit + '</span></div>';
+  }
+
+  function growthFormHtml(){
+    return '<div class="add-entry-form" id="growth-form">' +
+      '<div class="grid3">' +
+        '<div class="field"><label>Data</label><input type="date" id="ng-date"></div>' +
+        '<div class="field"><label>Peso (kg)</label><input type="number" step="0.01" id="ng-peso" placeholder="ex.: 6.4"></div>' +
+        '<div class="field"><label>Altura (cm)</label><input type="number" step="0.1" id="ng-altura" placeholder="ex.: 62"></div>' +
+      '</div>' +
+      '<div class="field"><label>Observação</label><textarea id="ng-obs" placeholder="percentil, orientações do pediatra..."></textarea></div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="ng-save">Salvar registro</button><button type="button" class="clear-btn" id="ng-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function attachGrowthFormEvents(){
+    document.getElementById("ng-save").addEventListener("click", async function(){
+      var date = document.getElementById("ng-date").value;
+      var peso = document.getElementById("ng-peso").value;
+      var altura = document.getElementById("ng-altura").value;
+      if(!date || (!peso && !altura)){ alert("Informe ao menos a data e o peso ou a altura."); return; }
+      state.baby.growth.push({ id: "g_" + Date.now(), date: date, peso: peso, altura: altura, obs: document.getElementById("ng-obs").value.trim() });
+      await persist("baby");
+      addingGrowth = false;
+      renderGrowth();
+    });
+    document.getElementById("ng-cancel").addEventListener("click", function(){ addingGrowth = false; renderGrowth(); });
+  }
+
+  document.getElementById("add-growth-btn").addEventListener("click", function(){
+    addingGrowth = true; renderGrowth();
+    var f = document.getElementById("growth-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  function renderMilestones(){
+    document.getElementById("milestone-presets").innerHTML = MILESTONE_PRESETS.map(function(m){
+      return '<button type="button" class="preset-chip" data-mpreset="' + escapeAttr(m) + '">+ ' + escapeHtml(m) + '</button>';
+    }).join("");
+    document.querySelectorAll("[data-mpreset]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        milestonePrefill = btn.getAttribute("data-mpreset");
+        addingMilestone = true; renderMilestones();
+        var f = document.getElementById("milestone-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+    });
+
+    var list = document.getElementById("milestones-list");
+    var items = (state.baby.milestones || []).slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+    var html = items.map(function(m){
+      var ageTxt = (state.baby.birth && state.baby.birth.date && m.date) ? formatAge(Math.round((new Date(m.date+"T00:00:00") - new Date(state.baby.birth.date+"T00:00:00"))/86400000)) : "";
+      return '<div class="milestone-card"><div class="milestone-dot"></div><div style="flex:1;">' +
+        '<div class="entry-top"><span class="entry-title">' + escapeHtml(m.titulo) + '</span><span class="entry-date">' + fmtDate(m.date) + (ageTxt ? " · " + ageTxt : "") + '</span></div>' +
+        (m.obs ? '<div class="entry-detail">' + escapeHtml(m.obs) + '</div>' : '') +
+        '<div class="entry-actions"><button type="button" data-del-milestone="' + m.id + '">excluir</button></div>' +
+      '</div></div>';
+    }).join("");
+    list.innerHTML = html + (addingMilestone ? milestoneFormHtml() : "");
+    if(addingMilestone) attachMilestoneFormEvents();
+    list.querySelectorAll("[data-del-milestone]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir este marco?")) return;
+        var id = btn.getAttribute("data-del-milestone");
+        state.baby.milestones = state.baby.milestones.filter(function(m){ return m.id !== id; });
+        await persist("baby");
+        renderMilestones();
+      });
+    });
+  }
+
+  function milestoneFormHtml(){
+    return '<div class="add-entry-form" id="milestone-form">' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Data</label><input type="date" id="nm-date"></div>' +
+        '<div class="field"><label>Marco</label><input type="text" id="nm-titulo" placeholder="ex.: Primeiro sorriso" value="' + escapeAttr(milestonePrefill) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label>Observação</label><textarea id="nm-obs" placeholder="onde estava, quem viu, como foi..."></textarea></div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="nm-save">Salvar marco</button><button type="button" class="clear-btn" id="nm-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function attachMilestoneFormEvents(){
+    document.getElementById("nm-save").addEventListener("click", async function(){
+      var titulo = document.getElementById("nm-titulo").value.trim();
+      var date = document.getElementById("nm-date").value;
+      if(!titulo || !date){ alert("Informe a data e o marco."); return; }
+      state.baby.milestones.push({ id:"m_"+Date.now(), date:date, titulo:titulo, obs: document.getElementById("nm-obs").value.trim() });
+      await persist("baby");
+      addingMilestone = false; milestonePrefill = "";
+      renderMilestones();
+    });
+    document.getElementById("nm-cancel").addEventListener("click", function(){ addingMilestone = false; milestonePrefill = ""; renderMilestones(); });
+  }
+
+  document.getElementById("add-milestone-btn").addEventListener("click", function(){
+    addingMilestone = true; renderMilestones();
+    var f = document.getElementById("milestone-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  var MS_STATUS_ICON = {nao:"○", comecando:"◐", feito:"●"};
+  function renderDevMilestones(){
+    var wrap = document.getElementById("ms-checklist");
+    var totalDone = MS_ITEMS.filter(function(it){ var r = state.baby.milestoneChecklist[it.id]; return r && r.status === "feito"; }).length;
+    document.getElementById("ms-progress").textContent = totalDone + " / " + MS_ITEMS.length + " conquistados";
+
+    var groups = {}, order = [];
+    MS_ITEMS.forEach(function(it){ if(!groups[it.period]){ groups[it.period] = []; order.push(it.period); } groups[it.period].push(it); });
+
+    var html = order.map(function(period){
+      var items = groups[period];
+      var done = items.filter(function(it){ var r = state.baby.milestoneChecklist[it.id]; return r && r.status === "feito"; }).length;
+      return '<div class="ms-period"><div class="ms-period-head"><span class="age">' + escapeHtml(period) + '</span><span class="leader"></span><span class="mini">' + done + '/' + items.length + '</span></div>' +
+        items.map(function(it){ return msRowHtml(it); }).join("") + '</div>';
+    }).join("");
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll(".mstat").forEach(function(btn){
+      btn.addEventListener("click", async function(e){
+        e.stopPropagation();
+        var id = btn.closest(".ms-status").getAttribute("data-msid");
+        var status = btn.getAttribute("data-mstat");
+        var rec = state.baby.milestoneChecklist[id] || {};
+        rec.status = (rec.status === status) ? "nao" : status;
+        if(rec.status !== "nao" && !rec.date) rec.date = todayISO();
+        if(rec.status === "nao"){ /* keep date/obs if user wants to revert but not delete details */ }
+        state.baby.milestoneChecklist[id] = rec;
+        await persist("baby");
+        renderDevMilestones();
+      });
+    });
+    wrap.querySelectorAll(".ms-row-head").forEach(function(head){
+      head.addEventListener("click", function(e){
+        if(e.target.closest(".mstat")) return;
+        var id = head.closest(".ms-row").getAttribute("data-msid");
+        openMsId = (openMsId === id) ? null : id;
+        renderDevMilestones();
+        if(openMsId){
+          var el = wrap.querySelector('.ms-row[data-msid="' + cssEscape(openMsId) + '"]');
+          if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+        }
+      });
+    });
+    wrap.querySelectorAll("[data-ms-save]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var id = btn.getAttribute("data-ms-save");
+        var rec = state.baby.milestoneChecklist[id] || {};
+        rec.date = document.getElementById("ms-date-" + id).value;
+        rec.obs = document.getElementById("ms-obs-" + id).value.trim();
+        state.baby.milestoneChecklist[id] = rec;
+        await persist("baby");
+        renderDevMilestones();
+      });
+    });
+    wrap.querySelectorAll(".ms-proof-input").forEach(function(inp){
+      inp.addEventListener("change", function(){
+        var id = inp.getAttribute("data-id");
+        var file = inp.files && inp.files[0];
+        if(!file) return;
+        resizeImageFile(file, async function(dataUrl){
+          var rec = state.baby.milestoneChecklist[id] || {};
+          rec.fileDataUrl = dataUrl; rec.fileName = file.name;
+          state.baby.milestoneChecklist[id] = rec;
+          await persist("baby");
+          renderDevMilestones();
+        });
+      });
+    });
+    wrap.querySelectorAll("[data-ms-remove-proof]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var id = btn.getAttribute("data-ms-remove-proof");
+        var rec = state.baby.milestoneChecklist[id];
+        if(rec){ rec.fileDataUrl = null; rec.fileName = null; }
+        await persist("baby");
+        renderDevMilestones();
+      });
+    });
+  }
+
+  function msRowHtml(it){
+    var rec = state.baby.milestoneChecklist[it.id] || {};
+    var status = rec.status || "nao";
+    var isOpen = openMsId === it.id;
+    var thumb = rec.fileDataUrl
+      ? '<img class="thumb" src="' + rec.fileDataUrl + '" alt="Foto">'
+      : '<div class="thumb placeholder"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L15 15"/><circle cx="16" cy="9" r="1.5"/></svg></div>';
+    return '<div class="ms-row ' + (isOpen?"open":"") + '" data-msid="' + it.id + '">' +
+      '<div class="ms-row-head">' +
+        '<div class="ms-status" data-msid="' + it.id + '">' +
+          '<button type="button" class="mstat ' + (status==="nao"?"active":"") + '" data-mstat="nao" title="Ainda não">○</button>' +
+          '<button type="button" class="mstat ' + (status==="comecando"?"active":"") + '" data-mstat="comecando" title="Começando">◐</button>' +
+          '<button type="button" class="mstat ' + (status==="feito"?"active":"") + '" data-mstat="feito" title="Conquistado">●</button>' +
+        '</div>' +
+        '<div class="ms-row-info"><div class="txt">' + escapeHtml(it.text) + '</div><div class="cat">' + escapeHtml(it.cat) + (rec.date ? " · " + fmtDate(rec.date) : "") + '</div></div>' +
+        chevSvg() +
+      '</div>' +
+      '<div class="ms-row-body">' +
+        '<div class="grid2">' +
+          '<div class="field"><label>Data</label><input type="date" id="ms-date-' + it.id + '" value="' + (rec.date||"") + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>Observação</label><textarea id="ms-obs-' + it.id + '" placeholder="como foi, onde estava, quem viu...">' + escapeHtml(rec.obs||"") + '</textarea></div>' +
+        '<div class="proof">' + thumb +
+          '<div class="meta">' + (rec.fileName ? '<b>' + escapeHtml(rec.fileName) + '</b>Foto anexada' : 'Nenhuma foto anexada') + '</div>' +
+          '<label class="filebtn">Anexar foto<input type="file" accept="image/*" class="ms-proof-input" data-id="' + it.id + '"></label>' +
+          (rec.fileDataUrl ? '<button type="button" class="removebtn" data-ms-remove-proof="' + it.id + '">remover</button>' : '') +
+        '</div>' +
+        '<div class="row-actions"><button type="button" class="save-btn" data-ms-save="' + it.id + '">Salvar detalhes</button></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function renderTeeth(){
+    document.getElementById("teeth-svg-wrap").innerHTML = teethSvg();
+    document.querySelectorAll(".tooth").forEach(function(el){
+      el.addEventListener("click", function(){
+        var id = el.getAttribute("data-tooth");
+        openToothId = (openToothId === id) ? null : id;
+        renderTeeth();
+        renderToothPanel();
+      });
+    });
+    renderToothPanel();
+  }
+
+  function teethSvg(){
+    var w = 380, h = 190, pad = 22, n = 10;
+    var stepX = (w - pad*2) / (n-1);
+    var upperY = 62, lowerY = 128, amp = 9;
+    function rectsFor(arch, baseY, dir){
+      var out = "";
+      for(var i=0;i<n;i++){
+        var t = TEETH.find(function(x){ return x.arch===arch && x.idx===i; });
+        var x = pad + i*stepX;
+        var y = baseY + dir*amp*Math.sin(Math.PI*i/(n-1));
+        var erupted = state.baby.teeth[t.id] && state.baby.teeth[t.id].date;
+        var fill = erupted ? "var(--stamp)" : "var(--card)";
+        var sel = openToothId === t.id ? "var(--gold)" : "var(--line)";
+        out += '<g class="tooth" data-tooth="' + t.id + '" transform="translate(' + (x-7) + ',' + (y-9) + ')">' +
+          '<rect width="14" height="18" rx="4" fill="' + fill + '" stroke="' + sel + '" stroke-width="' + (openToothId===t.id?2:1) + '"/></g>';
+      }
+      return out;
+    }
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '">' +
+      '<rect x="8" y="30" width="' + (w-16) + '" height="' + (h-55) + '" rx="46" fill="var(--stamp-soft)" opacity="0.5"/>' +
+      '<line x1="20" y1="' + ((upperY+lowerY)/2) + '" x2="' + (w-20) + '" y2="' + ((upperY+lowerY)/2) + '" stroke="var(--line)" stroke-dasharray="3 4"/>' +
+      rectsFor("upper", upperY, 1) + rectsFor("lower", lowerY, -1) +
+      '</svg>';
+  }
+
+  function renderToothPanel(){
+    var wrap = document.getElementById("tooth-panel");
+    if(!openToothId){ wrap.innerHTML = ""; return; }
+    var t = TEETH.find(function(x){ return x.id === openToothId; });
+    var rec = state.baby.teeth[openToothId] || {};
+    var ageTxt = "";
+    if(rec.date && state.baby.birth && state.baby.birth.date){
+      var days = Math.round((new Date(rec.date+"T00:00:00") - new Date(state.baby.birth.date+"T00:00:00"))/86400000);
+      ageTxt = formatAge(days);
+    }
+    wrap.innerHTML = '<div class="tooth-panel">' +
+      '<div class="field"><label>' + escapeHtml(t.label) + ' — data em que nasceu</label><input type="date" id="tooth-date" value="' + (rec.date||"") + '"></div>' +
+      (ageTxt ? '<span class="age-pill">nasceu com ' + ageTxt + '</span>' : (rec.date && !state.baby.birth.date ? '<span class="age-pill">adicione a data de nascimento para calcular a idade</span>' : '')) +
+      '<div class="row-actions"><button type="button" class="save-btn" id="tooth-save">Salvar</button>' +
+      (rec.date ? '<button type="button" class="clear-btn" id="tooth-clear">limpar</button>' : '') + '</div></div>';
+
+    document.getElementById("tooth-save").addEventListener("click", async function(){
+      var date = document.getElementById("tooth-date").value;
+      if(!date) return;
+      state.baby.teeth[openToothId] = {date:date};
+      await persist("baby");
+      renderTeeth();
+    });
+    var clearBtn = document.getElementById("tooth-clear");
+    if(clearBtn) clearBtn.addEventListener("click", async function(){
+      delete state.baby.teeth[openToothId];
+      await persist("baby");
+      renderTeeth();
+    });
+  }
+
+  function renderConsultas(){
+    var list = document.getElementById("consultas-list");
+    var items = (state[currentProfile].consultas || []).slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+    var html = items.map(function(c){
+      return '<div class="entry-card">' +
+        '<div class="entry-top"><span class="entry-title">' + escapeHtml(c.tipo || "Consulta") + (c.semana ? " · " + escapeHtml(c.semana) : "") + '</span><span class="entry-date">' + fmtDate(c.date) + '</span></div>' +
+        (c.local ? '<div class="entry-detail">' + escapeHtml(c.local) + '</div>' : '') +
+        (c.obs ? '<div class="entry-detail">' + escapeHtml(c.obs) + '</div>' : '') +
+        (c.fileDataUrl ? '<div class="proof" style="margin-top:8px;"><img class="thumb" src="' + c.fileDataUrl + '" alt="Comprovante"><div class="meta"><b>' + escapeHtml(c.fileName||"comprovante") + '</b>Anexado</div></div>' : '') +
+        '<div class="entry-actions"><button type="button" data-del-consulta="' + c.id + '">excluir</button></div>' +
+      '</div>';
+    }).join("");
+    list.innerHTML = html + (addingConsulta ? consultaFormHtml() : "");
+    if(addingConsulta) attachConsultaFormEvents();
+    list.querySelectorAll("[data-del-consulta]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir esta consulta?")) return;
+        var id = btn.getAttribute("data-del-consulta");
+        state[currentProfile].consultas = state[currentProfile].consultas.filter(function(c){ return c.id !== id; });
+        await persist(currentProfile);
+        renderConsultas();
+      });
+    });
+  }
+
+  function consultaFormHtml(){
+    return '<div class="add-entry-form" id="consulta-form">' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Data</label><input type="date" id="nc-date"></div>' +
+        '<div class="field"><label>Semana / idade</label><input type="text" id="nc-semana" placeholder="ex.: 24 semanas"></div>' +
+      '</div>' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Tipo</label><input type="text" id="nc-tipo" placeholder="ex.: Rotina, Ultrassom, Exame"></div>' +
+        '<div class="field"><label>Local / profissional</label><input type="text" id="nc-local" placeholder="ex.: Dra. Ana — UBS Central"></div>' +
+      '</div>' +
+      '<div class="field"><label>Observação</label><textarea id="nc-obs" placeholder="resultados, orientações..."></textarea></div>' +
+      '<div class="proof"><div class="thumb placeholder" id="nc-thumb-wrap"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l4.5-4.5a2 2 0 0 1 2.8 0L15 15"/><circle cx="16" cy="9" r="1.5"/></svg></div>' +
+        '<div class="meta" id="nc-meta">Nenhum comprovante anexado</div>' +
+        '<label class="filebtn">Anexar foto<input type="file" accept="image/*" id="nc-file"></label>' +
+      '</div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="nc-save">Salvar consulta</button><button type="button" class="clear-btn" id="nc-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  var pendingConsultaFile = null;
+  function attachConsultaFormEvents(){
+    pendingConsultaFile = null;
+    document.getElementById("nc-file").addEventListener("change", function(e){
+      var file = e.target.files[0]; if(!file) return;
+      resizeImageFile(file, function(dataUrl){
+        pendingConsultaFile = {dataUrl:dataUrl, name:file.name};
+        document.getElementById("nc-thumb-wrap").outerHTML = '<img class="thumb" id="nc-thumb-wrap" src="' + dataUrl + '" alt="Comprovante">';
+        document.getElementById("nc-meta").innerHTML = '<b>' + escapeHtml(file.name) + '</b>Pronto para salvar';
+      });
+    });
+    document.getElementById("nc-save").addEventListener("click", async function(){
+      var date = document.getElementById("nc-date").value;
+      if(!date){ alert("Informe a data da consulta."); return; }
+      state[currentProfile].consultas.push({
+        id: "c_" + Date.now(), date: date,
+        semana: document.getElementById("nc-semana").value.trim(),
+        tipo: document.getElementById("nc-tipo").value.trim(),
+        local: document.getElementById("nc-local").value.trim(),
+        obs: document.getElementById("nc-obs").value.trim(),
+        fileDataUrl: pendingConsultaFile ? pendingConsultaFile.dataUrl : null,
+        fileName: pendingConsultaFile ? pendingConsultaFile.name : null
+      });
+      await persist(currentProfile);
+      addingConsulta = false;
+      renderConsultas();
+    });
+    document.getElementById("nc-cancel").addEventListener("click", function(){ addingConsulta = false; renderConsultas(); });
+  }
+
+  document.getElementById("add-consulta-btn").addEventListener("click", function(){
+    addingConsulta = true; renderConsultas();
+    var f = document.getElementById("consulta-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  function renderSintomas(){
+    var list = document.getElementById("sintomas-list");
+    var items = (state[currentProfile].sintomas || []).slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); });
+    var html = items.map(function(s){
+      return '<div class="entry-card">' +
+        '<div class="entry-top"><span class="entry-title">' + escapeHtml(s.texto.slice(0,60)) + (s.texto.length>60?'…':'') + '</span><span class="entry-date">' + fmtDate(s.date) + '</span></div>' +
+        '<div class="entry-detail">' + escapeHtml(s.texto) + '</div>' +
+        '<div class="entry-actions"><button type="button" data-del-sintoma="' + s.id + '">excluir</button></div>' +
+      '</div>';
+    }).join("");
+    list.innerHTML = html + (addingSintoma ? sintomaFormHtml() : "");
+    if(addingSintoma) attachSintomaFormEvents();
+    list.querySelectorAll("[data-del-sintoma]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir esta anotação?")) return;
+        var id = btn.getAttribute("data-del-sintoma");
+        state[currentProfile].sintomas = state[currentProfile].sintomas.filter(function(s){ return s.id !== id; });
+        await persist(currentProfile);
+        renderSintomas();
+      });
+    });
+  }
+
+  function sintomaFormHtml(){
+    return '<div class="add-entry-form" id="sintoma-form">' +
+      '<div class="field"><label>Data</label><input type="date" id="ns-date" value="' + todayISO() + '"></div>' +
+      '<div class="field"><label>O que notou</label><textarea id="ns-texto" placeholder="ex.: dor nas costas à noite, enjoo pela manhã, irritação na pele..."></textarea></div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="ns-save">Salvar</button><button type="button" class="clear-btn" id="ns-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function attachSintomaFormEvents(){
+    document.getElementById("ns-save").addEventListener("click", async function(){
+      var texto = document.getElementById("ns-texto").value.trim();
+      if(!texto){ alert("Escreva o que você notou."); return; }
+      state[currentProfile].sintomas.push({ id:"s_"+Date.now(), date: document.getElementById("ns-date").value || todayISO(), texto: texto });
+      await persist(currentProfile);
+      addingSintoma = false;
+      renderSintomas();
+    });
+    document.getElementById("ns-cancel").addEventListener("click", function(){ addingSintoma = false; renderSintomas(); });
+  }
+
+  document.getElementById("add-sintoma-btn").addEventListener("click", function(){
+    addingSintoma = true; renderSintomas();
+    var f = document.getElementById("sintoma-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  var vitPrefill = "";
+  function renderVitaminas(){
+    document.getElementById("vit-presets").innerHTML = VIT_PRESETS[currentProfile].map(function(name){
+      return '<button type="button" class="preset-chip" data-preset="' + escapeAttr(name) + '">+ ' + escapeHtml(name) + '</button>';
+    }).join("");
+    document.querySelectorAll("[data-preset]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        vitPrefill = btn.getAttribute("data-preset");
+        addingVitamina = true; renderVitaminas();
+        var f = document.getElementById("vitamina-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+    });
+
+    var list = document.getElementById("vitaminas-list");
+    var items = state[currentProfile].vitaminas || [];
+    var groups = [], byName = {};
+    items.forEach(function(v){
+      var key = (v.nome||"").trim().toLowerCase();
+      if(!byName[key]){ byName[key] = {nome:v.nome, entries:[]}; groups.push(byName[key]); }
+      byName[key].entries.push(v);
+    });
+    groups.forEach(function(g){ g.entries.sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); }); });
+    groups.sort(function(a,b){ return (b.entries[0].date||"").localeCompare(a.entries[0].date||""); });
+
+    var html = groups.map(function(g){
+      return '<div class="vit-group"><div class="vit-group-head"><b>' + escapeHtml(g.nome) + '</b><span>' + g.entries.length + ' registro' + (g.entries.length>1?'s':'') + '</span></div>' +
+        g.entries.map(function(v){
+          return '<div class="vit-entry"><span>' + fmtDate(v.date) + (v.dose ? " — " + escapeHtml(v.dose) : "") + (v.obs ? " · " + escapeHtml(v.obs) : "") + '</span><button class="vit-del" data-del-vitamina="' + v.id + '">excluir</button></div>';
+        }).join("") + '</div>';
+    }).join("");
+
+    list.innerHTML = html + (addingVitamina ? vitaminaFormHtml() : "");
+    if(addingVitamina) attachVitaminaFormEvents();
+    list.querySelectorAll("[data-del-vitamina]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir este registro?")) return;
+        var id = btn.getAttribute("data-del-vitamina");
+        state[currentProfile].vitaminas = state[currentProfile].vitaminas.filter(function(v){ return v.id !== id; });
+        await persist(currentProfile);
+        renderVitaminas();
+      });
+    });
+  }
+
+  function vitaminaFormHtml(){
+    return '<div class="add-entry-form" id="vitamina-form">' +
+      '<div class="grid3">' +
+        '<div class="field"><label>Data</label><input type="date" id="nv-date"></div>' +
+        '<div class="field"><label>Nome</label><input type="text" id="nv-nome" placeholder="ex.: Vitamina D" value="' + escapeAttr(vitPrefill) + '"></div>' +
+        '<div class="field"><label>Dose</label><input type="text" id="nv-dose" placeholder="ex.: 2 gotas/dia"></div>' +
+      '</div>' +
+      '<div class="field"><label>Observação</label><textarea id="nv-obs" placeholder="indicado por quem, até quando..."></textarea></div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="nv-save">Salvar</button><button type="button" class="clear-btn" id="nv-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function attachVitaminaFormEvents(){
+    document.getElementById("nv-save").addEventListener("click", async function(){
+      var nome = document.getElementById("nv-nome").value.trim();
+      if(!nome){ alert("Informe o nome da vitamina/suplemento."); return; }
+      state[currentProfile].vitaminas.push({
+        id: "v_" + Date.now(), date: document.getElementById("nv-date").value, nome: nome,
+        dose: document.getElementById("nv-dose").value.trim(), obs: document.getElementById("nv-obs").value.trim()
+      });
+      await persist(currentProfile);
+      addingVitamina = false; vitPrefill = "";
+      renderVitaminas();
+    });
+    document.getElementById("nv-cancel").addEventListener("click", function(){ addingVitamina = false; vitPrefill = ""; renderVitaminas(); });
+  }
+
+  document.getElementById("add-vitamina-btn").addEventListener("click", function(){
+    addingVitamina = true; renderVitaminas();
+    var f = document.getElementById("vitamina-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  function renderAlergias(){
+    var list = document.getElementById("alergias-list");
+    var items = state[currentProfile].alergias || [];
+    if(!items.length){ list.innerHTML = '<div class="chip-empty">Nenhuma alergia registrada.</div>'; return; }
+    list.innerHTML = items.map(function(a){
+      return '<div class="chip">' + escapeHtml(a.nome) + (a.obs ? '<span class="chip-note">— ' + escapeHtml(a.obs) + '</span>' : '') +
+        '<button type="button" data-del-alergia="' + a.id + '" aria-label="Remover">&times;</button></div>';
+    }).join("");
+    list.querySelectorAll("[data-del-alergia]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var id = btn.getAttribute("data-del-alergia");
+        state[currentProfile].alergias = state[currentProfile].alergias.filter(function(a){ return a.id !== id; });
+        await persist(currentProfile);
+        renderAlergias();
+      });
+    });
+  }
+
+  document.getElementById("add-alergia-btn").addEventListener("click", addAlergia);
+  document.getElementById("alergia-input").addEventListener("keydown", function(e){ if(e.key === "Enter"){ e.preventDefault(); addAlergia(); } });
+  async function addAlergia(){
+    var input = document.getElementById("alergia-input");
+    var raw = input.value.trim(); if(!raw) return;
+    var parts = raw.split(" — ");
+    state[currentProfile].alergias.push({id:"al_"+Date.now(), nome:(parts[0]||raw).trim(), obs:(parts[1]||"").trim()});
+    await persist(currentProfile);
+    input.value = "";
+    renderAlergias();
+  }
+
+  function counterCats(){ return state.baby.rotinaCats.filter(function(c){ return c.type === "counter"; }); }
+  function logCats(){ return state.baby.rotinaCats.filter(function(c){ return c.type === "log"; }); }
+
+  function last20DaysList(){
+    var days = [];
+    for(var i = 19; i >= 0; i--){ days.push(toISO(addDays(state.baby.rotina.date || todayISO(), -i))); }
+    return days; // ascending, oldest -> today
+  }
+
+  function countFor(cat, dateISO){
+    if(cat.type === "log"){ return (state.baby.rotinaLogs[cat.key]||[]).filter(function(e){ return e.date === dateISO; }).length; }
+    if(dateISO === state.baby.rotina.date){ return (state.baby.rotina.counts && state.baby.rotina.counts[cat.key]) || 0; }
+    var h = (state.baby.rotinaHistory||[]).find(function(x){ return x.date === dateISO; });
+    return (h && h.counts && h.counts[cat.key]) || 0;
+  }
+
+  function renderRotinaSummary(){
+    var days = last20DaysList();
+    var wrap = document.getElementById("rotina-summary");
+    var thead = '<tr><th></th>' + days.map(function(d){
+      var isToday = d === state.baby.rotina.date;
+      return '<th class="' + (isToday?"today":"") + '">' + fmtDate(d).slice(0,5) + '</th>';
+    }).join("") + '<th></th></tr>';
+    var tbody = state.baby.rotinaCats.map(function(c){
+      return '<tr><td></td>' + days.map(function(d){
+        var v = countFor(c, d);
+        var isToday = d === state.baby.rotina.date;
+        return '<td class="' + (v===0?"zero ":"") + (isToday?"today":"") + '">' + v + '</td>';
+      }).join("") + '<td title="' + escapeAttr(c.label) + '">' + c.emoji + '</td></tr>';
+    }).join("");
+    wrap.innerHTML = '<h3>Últimos 20 dias</h3><p class="section-lead">Quantidade de cada tema, dia a dia.</p>' +
+      '<div class="rotina-table-wrap"><table class="rotina-table"><thead>' + thead + '</thead><tbody>' + tbody + '</tbody></table></div>';
+  }
+
+  function emojiPickerHtml(inputId){
+    return '<div class="emoji-presets">' + ROTINA_EMOJI_PRESETS.map(function(e){
+      return '<button type="button" class="emoji-preset" data-emoji-target="' + inputId + '">' + e + '</button>';
+    }).join("") + '</div>';
+  }
+
+  function catCardHead(cat){
+    return '<div class="rotina-head"><span class="label"><span class="emoji">' + cat.emoji + '</span>' + escapeHtml(cat.label) + '</span>' +
+      '<span class="rotina-card-actions"><button type="button" data-cat-edit="' + cat.key + '" title="Editar">✎</button><button type="button" data-cat-del="' + cat.key + '" title="Excluir">✕</button></span></div>';
+  }
+
+  function catEditFormHtml(cat){
+    var inputId = "cat-emoji-" + cat.key;
+    return '<div class="add-entry-form">' +
+      '<div class="grid2">' +
+        '<div class="field"><label>Nome</label><input type="text" id="cat-label-' + cat.key + '" value="' + escapeAttr(cat.label) + '"></div>' +
+        '<div class="field"><label>Emoji</label><input type="text" id="' + inputId + '" value="' + escapeAttr(cat.emoji) + '" maxlength="4"></div>' +
+      '</div>' +
+      emojiPickerHtml(inputId) +
+      '<div class="row-actions"><button type="button" class="save-btn" data-cat-save="' + cat.key + '">Salvar</button><button type="button" class="clear-btn" data-cat-cancel="1">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function addCatFormHtml(){
+    return '<div class="add-entry-form" id="rotina-add-form">' +
+      '<div class="grid3">' +
+        '<div class="field"><label>Nome</label><input type="text" id="nc-cat-label" placeholder="ex.: Choro"></div>' +
+        '<div class="field"><label>Emoji</label><input type="text" id="nc-cat-emoji" placeholder="ex.: 😢" maxlength="4"></div>' +
+        '<div class="field"><label>Tipo</label><select id="nc-cat-type"><option value="counter">Contador (+ / −)</option><option value="log">Registro com texto</option></select></div>' +
+      '</div>' +
+      emojiPickerHtml("nc-cat-emoji") +
+      '<div class="row-actions"><button type="button" class="save-btn" id="nc-cat-save">Adicionar tema</button><button type="button" class="clear-btn" id="nc-cat-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function attachEmojiPickers(container){
+    container.querySelectorAll(".emoji-preset").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var target = document.getElementById(btn.getAttribute("data-emoji-target"));
+        if(target) target.value = btn.textContent;
+      });
+    });
+  }
+
+  function renderRotina(){
+    document.getElementById("rotina-date").textContent = "Hoje — " + fmtDate(state.baby.rotina.date) + " (" + weekdayOf(state.baby.rotina.date) + ")";
+    renderRotinaSummary();
+    var grid = document.getElementById("rotina-grid");
+    var html = "";
+    counterCats().forEach(function(cat){
+      var count = state.baby.rotina.counts[cat.key] || 0;
+      var nota = (state.baby.rotina.notas && state.baby.rotina.notas[cat.key]) || "";
+      var isEditing = editingRotinaCat === cat.key;
+      html += '<div class="rotina-card">' + catCardHead(cat) +
+        (isEditing ? catEditFormHtml(cat) : (
+          '<div class="stepper"><button type="button" data-rot-dec="' + cat.key + '">−</button><span class="count">' + count + '</span><button type="button" data-rot-inc="' + cat.key + '">+</button></div>' +
+          '<textarea class="rotina-note" data-rot-note="' + cat.key + '" placeholder="anotação sobre ' + escapeAttr(cat.label.toLowerCase()) + '...">' + escapeHtml(nota) + '</textarea>'
+        )) +
+      '</div>';
+    });
+    logCats().forEach(function(cat){
+      var logs = (state.baby.rotinaLogs[cat.key] || []).filter(function(e){ return e.date === state.baby.rotina.date; }).slice().reverse();
+      var isEditing = editingRotinaCat === cat.key;
+      html += '<div class="rotina-card">' + catCardHead(cat) +
+        (isEditing ? catEditFormHtml(cat) : (
+          '<div class="rotina-log-add"><input type="text" data-rot-log-input="' + cat.key + '" placeholder="' + escapeAttr(cat.placeholder||"") + '"><button type="button" data-rot-log-add="' + cat.key + '">Adicionar</button></div>' +
+          '<div class="rotina-mini-log">' + (logs.length ? logs.map(function(e){
+            return '<div><span>' + e.time + ' — ' + escapeHtml(e.value) + '</span><button data-rot-log-del="' + cat.key + '|' + e.id + '">excluir</button></div>';
+          }).join("") : '<div style="border-top:none;color:var(--ink-soft);">Nada registrado hoje.</div>') + '</div>'
+        )) +
+      '</div>';
+    });
+    grid.innerHTML = html;
+    var addWrap = document.getElementById("rotina-add-wrap");
+    addWrap.innerHTML = addingRotinaCat ? addCatFormHtml() : '<button class="add-entry-btn" id="add-rotina-cat-btn" type="button">+ Adicionar tema</button>';
+
+    grid.querySelectorAll("[data-rot-inc]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var key = btn.getAttribute("data-rot-inc");
+        state.baby.rotina.counts[key] = (state.baby.rotina.counts[key]||0) + 1;
+        await persist("baby"); renderRotina();
+      });
+    });
+    grid.querySelectorAll("[data-rot-dec]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var key = btn.getAttribute("data-rot-dec");
+        state.baby.rotina.counts[key] = Math.max(0, (state.baby.rotina.counts[key]||0) - 1);
+        await persist("baby"); renderRotina();
+      });
+    });
+    var noteTimer = null;
+    grid.querySelectorAll("[data-rot-note]").forEach(function(ta){
+      ta.addEventListener("input", function(){
+        clearTimeout(noteTimer);
+        var key = ta.getAttribute("data-rot-note");
+        var val = ta.value;
+        noteTimer = setTimeout(async function(){
+          if(!state.baby.rotina.notas) state.baby.rotina.notas = {};
+          state.baby.rotina.notas[key] = val;
+          await persist("baby");
+        }, 500);
+      });
+    });
+    grid.querySelectorAll("[data-rot-log-add]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var key = btn.getAttribute("data-rot-log-add");
+        var input = grid.querySelector('[data-rot-log-input="' + key + '"]');
+        var val = input.value.trim();
+        if(!val) return;
+        var now = new Date();
+        var time = String(now.getHours()).padStart(2,"0") + ":" + String(now.getMinutes()).padStart(2,"0");
+        if(!state.baby.rotinaLogs[key]) state.baby.rotinaLogs[key] = [];
+        state.baby.rotinaLogs[key].push({id:"rl_"+Date.now(), date: state.baby.rotina.date, time:time, value:val});
+        await persist("baby");
+        renderRotina();
+      });
+    });
+    grid.querySelectorAll("[data-rot-log-del]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var parts = btn.getAttribute("data-rot-log-del").split("|");
+        var key = parts[0], id = parts[1];
+        state.baby.rotinaLogs[key] = (state.baby.rotinaLogs[key]||[]).filter(function(e){ return e.id !== id; });
+        await persist("baby");
+        renderRotina();
+      });
+    });
+
+    grid.querySelectorAll("[data-cat-edit]").forEach(function(btn){
+      btn.addEventListener("click", function(){ editingRotinaCat = btn.getAttribute("data-cat-edit"); addingRotinaCat = false; renderRotina(); });
+    });
+    grid.querySelectorAll("[data-cat-del]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var key = btn.getAttribute("data-cat-del");
+        if(!confirm("Excluir este tema da rotina? Os registros já feitos deixarão de aparecer nas telas, mas não são apagados retroativamente do histórico.")) return;
+        state.baby.rotinaCats = state.baby.rotinaCats.filter(function(c){ return c.key !== key; });
+        delete state.baby.rotina.counts[key];
+        if(state.baby.rotina.notas) delete state.baby.rotina.notas[key];
+        await persist("baby");
+        renderRotina();
+      });
+    });
+    grid.querySelectorAll("[data-cat-save]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var key = btn.getAttribute("data-cat-save");
+        var cat = state.baby.rotinaCats.find(function(c){ return c.key === key; });
+        var label = document.getElementById("cat-label-" + key).value.trim();
+        var emoji = document.getElementById("cat-emoji-" + key).value.trim();
+        if(!label){ alert("Dê um nome ao tema."); return; }
+        cat.label = label;
+        cat.emoji = emoji || cat.emoji;
+        editingRotinaCat = null;
+        await persist("baby");
+        renderRotina();
+      });
+    });
+    grid.querySelectorAll("[data-cat-cancel]").forEach(function(btn){
+      btn.addEventListener("click", function(){ editingRotinaCat = null; renderRotina(); });
+    });
+    attachEmojiPickers(grid);
+
+    if(!addingRotinaCat){
+      var addBtn = document.getElementById("add-rotina-cat-btn");
+      if(addBtn) addBtn.addEventListener("click", function(){ addingRotinaCat = true; editingRotinaCat = null; renderRotina();
+        var f = document.getElementById("rotina-add-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+      });
+    } else {
+      attachEmojiPickers(addWrap);
+      document.getElementById("nc-cat-cancel").addEventListener("click", function(){ addingRotinaCat = false; renderRotina(); });
+      document.getElementById("nc-cat-save").addEventListener("click", async function(){
+        var label = document.getElementById("nc-cat-label").value.trim();
+        var emoji = document.getElementById("nc-cat-emoji").value.trim() || "⭐";
+        var type = document.getElementById("nc-cat-type").value;
+        if(!label){ alert("Dê um nome ao tema."); return; }
+        var key = "cat_" + Date.now();
+        var newCat = {key:key, label:label, emoji:emoji, type:type};
+        if(type === "log"){ newCat.placeholder = "ex.: anote aqui"; state.baby.rotinaLogs[key] = []; }
+        state.baby.rotinaCats.push(newCat);
+        addingRotinaCat = false;
+        await persist("baby");
+        renderRotina();
+      });
+    }
+  }
+
+  function renderBag(){
+    var wrap = document.getElementById("bag-list");
+    var items = state.eu.bag || [];
+    var cats = [], byCat = {};
+    items.forEach(function(it){ if(!byCat[it.category]){ byCat[it.category] = []; cats.push(it.category); } byCat[it.category].push(it); });
+    var html = "";
+    cats.forEach(function(cat){
+      html += '<div class="bag-cat"><div class="bag-cat-title">' + escapeHtml(cat) + '</div>';
+      byCat[cat].forEach(function(it){
+        html += '<div class="bag-item ' + (it.checked ? "checked" : "") + '">' +
+          '<input type="checkbox" data-bag-toggle="' + it.id + '" ' + (it.checked ? "checked" : "") + '>' +
+          '<span>' + escapeHtml(it.label) + '</span>' +
+          '<button type="button" data-bag-remove="' + it.id + '" aria-label="Remover">&times;</button></div>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="bag-cat"><div class="bag-cat-title">Adicionar item</div><div class="grid2">' +
+      '<select id="bag-cat-select" style="font-family:\'IBM Plex Sans\',sans-serif;font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;">' +
+      '<option>Documentos</option><option>Mãe</option><option>Bebê</option><option>Acompanhante</option><option>Outros</option></select>' +
+      '<div class="bag-add-row" style="margin-top:0;"><input type="text" id="bag-item-input" placeholder="ex.: Almofada de amamentação"><button type="button" id="bag-add-btn">Adicionar</button></div></div></div>';
+    wrap.innerHTML = html;
+
+    wrap.querySelectorAll("[data-bag-toggle]").forEach(function(cb){
+      cb.addEventListener("change", async function(){
+        var id = cb.getAttribute("data-bag-toggle");
+        var item = state.eu.bag.find(function(i){ return i.id === id; });
+        if(item) item.checked = cb.checked;
+        await persist("eu"); renderBag();
+      });
+    });
+    wrap.querySelectorAll("[data-bag-remove]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        var id = btn.getAttribute("data-bag-remove");
+        state.eu.bag = state.eu.bag.filter(function(i){ return i.id !== id; });
+        await persist("eu"); renderBag();
+      });
+    });
+    document.getElementById("bag-add-btn").addEventListener("click", async function(){
+      var input = document.getElementById("bag-item-input");
+      var label = input.value.trim(); if(!label) return;
+      var cat = document.getElementById("bag-cat-select").value;
+      state.eu.bag.push({id:"bag_"+Date.now(), category:cat, label:label, checked:false});
+      await persist("eu"); renderBag();
+    });
+  }
+
+  document.getElementById("preg-tipo").addEventListener("change", function(){
+    document.getElementById("preg-cesarea-field").style.display = this.value === "cesarea" ? "block" : "none";
+  });
+
+  document.getElementById("preg-save").addEventListener("click", async function(){
+    state.eu.pregnancy = {
+      dum: document.getElementById("preg-dum").value,
+      tipo: document.getElementById("preg-tipo").value,
+      cesareaDate: document.getElementById("preg-cesarea-date").value
+    };
+    var ok = await persist("eu");
+    var flag = document.getElementById("preg-flag");
+    flag.textContent = ok ? "salvo ✓" : "erro ao salvar"; flag.classList.add("show");
+    setTimeout(function(){ flag.classList.remove("show"); }, 1800);
+    renderPregnancy();
+  });
+
+  function renderPregnancy(){
+    var wrap = document.getElementById("preg-summary");
+    var p = state.eu.pregnancy;
+    if(!p.dum){ wrap.innerHTML = ""; return; }
+    var dum = new Date(p.dum + "T00:00:00");
+    var today = new Date(); today.setHours(0,0,0,0);
+    var diffDays = Math.round((today - dum)/86400000);
+    var weeks = Math.floor(diffDays/7), days = diffDays % 7;
+    var dpp = addDays(p.dum, 280);
+    var parts = [];
+    if(diffDays >= 0){ parts.push('<span><b>' + weeks + ' semanas e ' + days + ' dia' + (days===1?'':'s') + '</b> de gestação</span>'); }
+    if(p.tipo === "cesarea" && p.cesareaDate){
+      parts.push('<span>Cesárea marcada: <b>' + fmtDate(p.cesareaDate) + '</b></span>');
+    } else {
+      parts.push('<span>DPP estimada: <b>' + fmtDate(toISO(dpp)) + '</b></span>');
+    }
+    wrap.innerHTML = parts.join("");
+  }
+
+  function typedLogHtml(list){
+    return list.slice().sort(function(a,b){ return (b.date||"").localeCompare(a.date||""); }).map(function(e){
+      return '<div class="entry-card">' +
+        '<div class="entry-top"><span class="entry-title">' + escapeHtml(e.tipo) + '</span><span class="entry-date">' + fmtDate(e.date) + '</span></div>' +
+        (e.obs ? '<div class="entry-detail">' + escapeHtml(e.obs) + '</div>' : '') +
+        '<div class="entry-actions"><button type="button" data-del="' + e.id + '">excluir</button></div>' +
+      '</div>';
+    }).join("");
+  }
+
+  function typedFormHtml(prefix, types){
+    return '<div class="add-entry-form" id="' + prefix + '-form">' +
+      '<div class="type-select-row">' +
+        '<div class="field"><label>Data</label><input type="date" id="' + prefix + '-date" value="' + todayISO() + '"></div>' +
+        '<div class="field"><label>Tipo</label><select id="' + prefix + '-tipo">' + types.map(function(t){ return '<option>' + escapeHtml(t) + '</option>'; }).join("") + '</select></div>' +
+      '</div>' +
+      '<div class="field"><label>Observação</label><textarea id="' + prefix + '-obs" placeholder="detalhes, intensidade, orientações recebidas..."></textarea></div>' +
+      '<div class="row-actions"><button type="button" class="save-btn" id="' + prefix + '-save">Salvar</button><button type="button" class="clear-btn" id="' + prefix + '-cancel">cancelar</button></div>' +
+    '</div>';
+  }
+
+  function renderPosparto(){
+    var list = document.getElementById("posparto-list");
+    list.innerHTML = typedLogHtml(state.eu.posparto) + (addingPosparto ? typedFormHtml("pp", POSPARTO_TYPES) : "");
+    if(addingPosparto){
+      document.getElementById("pp-save").addEventListener("click", async function(){
+        state.eu.posparto.push({id:"pp_"+Date.now(), date: document.getElementById("pp-date").value || todayISO(), tipo: document.getElementById("pp-tipo").value, obs: document.getElementById("pp-obs").value.trim()});
+        await persist("eu"); addingPosparto = false; renderPosparto();
+      });
+      document.getElementById("pp-cancel").addEventListener("click", function(){ addingPosparto = false; renderPosparto(); });
+    }
+    list.querySelectorAll("[data-del]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir este registro?")) return;
+        var id = btn.getAttribute("data-del");
+        state.eu.posparto = state.eu.posparto.filter(function(e){ return e.id !== id; });
+        await persist("eu"); renderPosparto();
+      });
+    });
+  }
+  document.getElementById("add-posparto-btn").addEventListener("click", function(){
+    addingPosparto = true; renderPosparto();
+    var f = document.getElementById("pp-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  function renderAcompanhamento(){
+    var list = document.getElementById("acompanhamento-list");
+    list.innerHTML = typedLogHtml(state.eu.acompanhamento) + (addingAcompanhamento ? typedFormHtml("ac", ACOMP_TYPES) : "");
+    if(addingAcompanhamento){
+      document.getElementById("ac-save").addEventListener("click", async function(){
+        state.eu.acompanhamento.push({id:"ac_"+Date.now(), date: document.getElementById("ac-date").value || todayISO(), tipo: document.getElementById("ac-tipo").value, obs: document.getElementById("ac-obs").value.trim()});
+        await persist("eu"); addingAcompanhamento = false; renderAcompanhamento();
+      });
+      document.getElementById("ac-cancel").addEventListener("click", function(){ addingAcompanhamento = false; renderAcompanhamento(); });
+    }
+    list.querySelectorAll("[data-del]").forEach(function(btn){
+      btn.addEventListener("click", async function(){
+        if(!confirm("Excluir este registro?")) return;
+        var id = btn.getAttribute("data-del");
+        state.eu.acompanhamento = state.eu.acompanhamento.filter(function(e){ return e.id !== id; });
+        await persist("eu"); renderAcompanhamento();
+      });
+    });
+  }
+  document.getElementById("add-acompanhamento-btn").addEventListener("click", function(){
+    addingAcompanhamento = true; renderAcompanhamento();
+    var f = document.getElementById("ac-form"); if(f) f.scrollIntoView({behavior:"smooth", block:"center"});
+  });
+
+  document.getElementById("pdf-btn").addEventListener("click", function(){
+    document.getElementById("print-area").innerHTML = buildPrintable();
+    window.print();
+  });
+
+  function buildPrintable(){
+    var html = '<div style="font-family:sans-serif;max-width:680px;margin:0 auto;padding:24px;color:#1F2E3D;">';
+    html += '<h1 style="font-size:22px;margin:0 0 4px;">Tudo sobre Mamãe &amp; Bebê</h1>';
+    html += '<p style="font-size:11px;color:#5B6B78;margin:0 0 18px;">Gerado em ' + new Date().toLocaleDateString("pt-BR") + '</p>';
+
+    if(currentSection === "desenvolvimento"){
+      html += '<h2 style="font-size:16px;">Desenvolvimento — ' + escapeHtml(state.baby.label||"Bebê") + '</h2>';
+      var b = state.baby.birth || {};
+      if(b.date){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;">Nascimento</h3><div style="font-size:12px;padding:6px 0;">' + fmtDate(b.date) + ' (' + weekdayOf(b.date) + ')' +
+          (b.time ? ' · ' + b.time : '') + (b.weight ? ' · ' + b.weight + ' kg' : '') + (b.height ? ' · ' + b.height + ' cm' : '') + '</div>';
+      }
+      var growth = (state.baby.growth||[]).slice().sort(function(a,b2){ return (a.date||"").localeCompare(b2.date||""); });
+      if(growth.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Crescimento</h3>';
+        growth.forEach(function(g){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(g.date) + '</b>' + (g.peso?" — "+g.peso+" kg":"") + (g.altura?" — "+g.altura+" cm":"") + '</div>'; });
+      }
+      var ms = state.baby.milestones||[];
+      if(ms.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Marcos importantes</h3>';
+        ms.slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(m){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(m.date) + '</b> — ' + escapeHtml(m.titulo) + (m.obs?"<br><i>"+escapeHtml(m.obs)+"</i>":"") + '</div>'; });
+      }
+      var msDone = MS_ITEMS.filter(function(it){ var r = state.baby.milestoneChecklist[it.id]; return r && r.status === "feito"; });
+      if(msDone.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Marcos de desenvolvimento conquistados</h3>';
+        msDone.forEach(function(it){
+          var r = state.baby.milestoneChecklist[it.id];
+          html += '<div style="padding:4px 0;font-size:12px;">' + escapeHtml(it.period) + ' — ' + escapeHtml(it.text) + (r.date ? " (" + fmtDate(r.date) + ")" : "") + '</div>';
+        });
+      }
+      var teethList = Object.keys(state.baby.teeth||{});
+      if(teethList.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Dentição</h3>';
+        teethList.forEach(function(id){
+          var t = TEETH.find(function(x){return x.id===id;});
+          var rec = state.baby.teeth[id];
+          if(t && rec.date) html += '<div style="padding:4px 0;font-size:12px;">' + escapeHtml(t.label) + ' — ' + fmtDate(rec.date) + '</div>';
+        });
+      }
+    }
+
+    if(currentSection === "consultas"){
+      var label = currentProfile === "eu" ? "Eu" : (state.baby.label || "Bebê");
+      html += '<h2 style="font-size:16px;">Consultas — ' + escapeHtml(label) + '</h2>';
+      (state[currentProfile].consultas||[]).slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(c){
+        html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(c.date) + '</b> — ' + escapeHtml(c.tipo||"Consulta") + (c.semana?" ("+escapeHtml(c.semana)+")":"") + (c.local?" · "+escapeHtml(c.local):"") + (c.obs?"<br><i>"+escapeHtml(c.obs)+"</i>":"") + '</div>';
+      });
+      var sint = state[currentProfile].sintomas||[];
+      if(sint.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Sintomas e observações</h3>';
+        sint.slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(s){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(s.date) + '</b> — ' + escapeHtml(s.texto) + '</div>'; });
+      }
+      var vits = state[currentProfile].vitaminas || [];
+      if(vits.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Vitaminas e suplementos</h3>';
+        vits.slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(v){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + escapeHtml(v.nome) + '</b>' + (v.dose?" — "+escapeHtml(v.dose):"") + '</div>'; });
+      }
+      var al = state[currentProfile].alergias || [];
+      if(al.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Alergias</h3><div style="font-size:12px;padding:6px 0;">' + al.map(function(a){return escapeHtml(a.nome)+(a.obs?" ("+escapeHtml(a.obs)+")":"");}).join(", ") + '</div>';
+      }
+    }
+
+    if(currentSection === "vacinas"){
+      var vlabel = currentProfile === "eu" ? "Eu" : (state.baby.label || "Bebê");
+      html += '<h2 style="font-size:16px;">Vacinas — ' + escapeHtml(vlabel) + '</h2>';
+      groupByPeriod(allItems(currentProfile)).forEach(function(g){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:12px;">' + escapeHtml(g.period) + '</h3>';
+        g.items.forEach(function(it){
+          var rec = state[currentProfile].records[it.id] || {};
+          html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + escapeHtml(it.name) + '</b> — ' + (rec.taken?"tomada em "+fmtDate(rec.date):"pendente") + '</div>';
+        });
+      });
+    }
+
+    if(currentSection === "rotina"){
+      html += '<h2 style="font-size:16px;">Rotina — ' + fmtDate(state.baby.rotina.date) + '</h2>';
+      counterCats().forEach(function(cat){
+        html += '<div style="padding:5px 0;font-size:12px;">' + cat.label + ': <b>' + (state.baby.rotina.counts[cat.key]||0) + '</b>' + (state.baby.rotina.notas[cat.key] ? " — " + escapeHtml(state.baby.rotina.notas[cat.key]) : "") + '</div>';
+      });
+    }
+
+    if(currentSection === "mae"){
+      html += '<h2 style="font-size:16px;">Mãe</h2>';
+      html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;">Mala da maternidade</h3>';
+      var cats = [], byCat = {};
+      (state.eu.bag||[]).forEach(function(it){ if(!byCat[it.category]){ byCat[it.category]=[]; cats.push(it.category);} byCat[it.category].push(it); });
+      cats.forEach(function(cat){
+        html += '<div style="font-size:12px;margin-top:8px;"><b>' + escapeHtml(cat) + '</b></div>';
+        byCat[cat].forEach(function(it){ html += '<div style="font-size:12px;padding:2px 0;">' + (it.checked?"&#9745;":"&#9744;") + ' ' + escapeHtml(it.label) + '</div>'; });
+      });
+      if(state.eu.pregnancy.dum){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Gestação</h3><div style="font-size:12px;padding:6px 0;">DUM: ' + fmtDate(state.eu.pregnancy.dum) + '</div>';
+      }
+      if(state.eu.posparto.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Pós-parto</h3>';
+        state.eu.posparto.slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(e){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(e.date) + '</b> — ' + escapeHtml(e.tipo) + (e.obs?"<br><i>"+escapeHtml(e.obs)+"</i>":"") + '</div>'; });
+      }
+      if(state.eu.acompanhamento.length){
+        html += '<h3 style="font-size:13px;border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:16px;">Acompanhamento</h3>';
+        state.eu.acompanhamento.slice().sort(function(a,b2){return (a.date||"").localeCompare(b2.date||"");}).forEach(function(e){ html += '<div style="padding:6px 0;border-bottom:1px dotted #ddd;font-size:12px;"><b>' + fmtDate(e.date) + '</b> — ' + escapeHtml(e.tipo) + (e.obs?"<br><i>"+escapeHtml(e.obs)+"</i>":"") + '</div>'; });
+      }
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  loadAll();
+})();
+</script>
+</body>
+</html>
